@@ -34,7 +34,7 @@ export class ClientsService {
     return of(this.getStoredClients()).pipe(delay(150));
   }
 
-  findById(id: any): Observable<Client> {
+  findById(id: number | string): Observable<Client> {
     const client = this.getStoredClients().find(c => String(c.id) === String(id));
     if (client) {
       return of({ ...client }).pipe(delay(150));
@@ -66,7 +66,7 @@ export class ClientsService {
     return throwError(() => ({ error: { message: 'Cliente não encontrado para atualização!' } }));
   }
 
-  delete(id: any): Observable<Client> {
+  delete(id: number | string): Observable<Client> {
     const clients = this.getStoredClients();
     const index = clients.findIndex(c => String(c.id) === String(id));
     if (index !== -1) {

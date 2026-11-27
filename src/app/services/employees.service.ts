@@ -34,7 +34,7 @@ export class EmployeesService {
     return of(this.getStoredEmployees()).pipe(delay(150));
   }
 
-  findById(id: any): Observable<Employee> {
+  findById(id: number | string): Observable<Employee> {
     const employee = this.getStoredEmployees().find(e => String(e.id) === String(id));
     if (employee) {
       return of({ ...employee }).pipe(delay(150));
@@ -66,7 +66,7 @@ export class EmployeesService {
     return throwError(() => ({ error: { message: 'Funcionário não encontrado para atualização!' } }));
   }
 
-  delete(id: any): Observable<Employee> {
+  delete(id: number | string): Observable<Employee> {
     const employees = this.getStoredEmployees();
     const index = employees.findIndex(e => String(e.id) === String(id));
     if (index !== -1) {

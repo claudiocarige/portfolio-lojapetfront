@@ -1,14 +1,16 @@
-export interface ServicePet {
-    id?:             any;
-    openingDate?:    any;
-    closingDate?:    any;
-    priority:     string;
-    status:       string;
-    title:        string;
-    comments:     string;
-    client:          any;
-    employee:        any; 
-    nameClient:   string;
-    nameEmploye:  string;
+export type ServicePetPriority = number | string;
+export type ServicePetStatus = number | string;
 
+export interface ServicePet {
+  id?: number | string;
+  openingDate?: string;
+  closingDate?: string | null;
+  priority: ServicePetPriority;
+  status: ServicePetStatus;
+  title: string;
+  comments: string;
+  client: number | string;
+  employee: number | string;
+  nameClient?: string;
+  nameEmploye?: string;
 }

@@ -1,4 +1,5 @@
 import { Component, OnInit, inject, DestroyRef } from '@angular/core';
+import { ApiError } from 'src/app/models/api-error';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { forkJoin } from 'rxjs';
 import { RouterModule, ActivatedRoute, Router } from '@angular/router';
@@ -59,7 +60,7 @@ employeeList: Employee [] = []
   private readonly toast = inject(ToastService);
 
   ngOnInit(): void {
-    this.servicePet.id = this.actvateRoute.snapshot.paramMap.get('id');
+    this.servicePet.id = this.actvateRoute.snapshot.paramMap.get('id') ?? '';
     this.loadInitialData();
   }
 
@@ -67,7 +68,7 @@ employeeList: Employee [] = []
     forkJoin({
       clients: this.clientService.findAll(),
       employees: this.employeeService.findAll(),
-      servicePet: this.servicePetService.findById(this.servicePet.id)
+      servicePet: this.servicePetService.findById(this.servicePet.id ?? '')
     })
     .pipe(takeUntilDestroyed(this.destroyRef))
     .subscribe({
@@ -82,7 +83,7 @@ employeeList: Employee [] = []
         this.employeeValida.setValue(String(servicePet.employee));
         this.descri.setValue(servicePet.comments);
       },
-      error: (ex) => {
+      error: (ex: ApiError) => {
         console.error('Erro ao carregar dados do serviço:', ex);
         this.toast.error('Erro ao carregar dados do serviço!');
       }
@@ -110,7 +111,7 @@ employeeList: Employee [] = []
           this.toast.success('Serviço atualizado com sucesso!');
           this.route.navigate(['/services']);
         },
-        error: (ex) => {
+        error: (ex: ApiError) => {
           console.error('Erro ao atualizar serviço:', ex);
           const msg = ex.error?.message || 'Erro ao atualizar serviço!';
           this.toast.error(msg);
@@ -127,35 +128,22 @@ validaForm(): boolean{
          this.descri.valid;               
 }
 
-retornaPriority(priority: any): string{
-  switch(priority){
-    case 0:
-      return 'BAIXA'
-      break;
-    case 1:
-      return 'MEDIA'
-      break;
-    case  2: 
-      return 'ALTA'
-      break;
-      default:
-        return 'SEM PRIORIDADE'
-  }
-}
-retornaStatus(status: any): string{
-  switch(status){
-    case 0:
-      return 'ABERTO'
-      break;
-    case 1:
-      return 'ANDAMENTO'
-      break;
-    case  2: 
-      return 'ENCERRADO'
-      break;
-      default:
-        return 'SEM STATUS'
-  }
-}
-}
+  private static readonly PRIORIDADE_MAP: Record<string, string> = {
+    '0': 'BAIXA',
+    '1': 'MEDIA',
+    '2': 'ALTA'
+  };
 
+  private static readonly STATUS_MAP: Record<string, string> = {
+    '0': 'ABERTO',
+    '1': 'ANDAMENTO',
+    '2': 'ENCERRADO'
+  };
+  retornaPriority(priority: number | string): string {
+    return ServicePetUpdateComponent.PRIORIDADE_MAP[String(priority)] ?? 'SEM PRIORIDADE';
+  }
+
+  retornaStatus(status: number | string): string {
+    return ServicePetUpdateComponent.STATUS_MAP[String(status)] ?? 'SEM STATUS';
+  }
+}

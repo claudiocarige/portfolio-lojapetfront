@@ -1,6 +1,14 @@
 import { Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { CursosData } from 'src/app/data/cursosData';
+import { CursosData } from '../../../data/cursosData';
+
+export interface CursoItem {
+  title: string;
+  local: string;
+  status: string;
+  data: string;
+  linguagens: string[];
+}
 
 @Component({
   selector: 'app-formacao',
@@ -9,24 +17,24 @@ import { CursosData } from 'src/app/data/cursosData';
   ],
   templateUrl: './formacao.component.html',
   styleUrl: './formacao.component.css'
-}) 
+})
 export class FormacaoComponent {
 
-  displayFormacao: any = "container-formação"
-  displayCursos:   any = "container-cursos"
-  displayTitle:    any = "subtitle"
+  displayFormacao = 'container-formação';
+  displayCursos = 'container-cursos';
+  displayTitle = 'subtitle';
 
-  listaCursos: any[] = CursosData;
-  
-  openCursos() {
-    this.displayFormacao = "none"
-    this.displayCursos   = "inline-flex"
-    this.displayTitle    = "block"
+  listaCursos: CursoItem[] = CursosData;
+
+  openCursos(): void {
+    this.displayFormacao = 'none';
+    this.displayCursos = 'inline-flex';
+    this.displayTitle = 'block';
   }
 
-  openFormacao() {
-    this.displayCursos   = "none"
-    this.displayFormacao = "block"
-    this.displayTitle    = "none"
-}
+  openFormacao(): void {
+    this.displayCursos = 'none';
+    this.displayFormacao = 'block';
+    this.displayTitle = 'none';
+  }
 }

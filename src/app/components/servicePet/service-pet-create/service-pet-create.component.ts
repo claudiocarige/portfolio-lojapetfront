@@ -1,4 +1,5 @@
 import { Component, OnInit, inject, DestroyRef } from '@angular/core';
+import { ApiError } from 'src/app/models/api-error';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { forkJoin } from 'rxjs';
 import { RouterModule } from '@angular/router';
@@ -73,7 +74,7 @@ employeeList: Employee [] = []
         this.clientList = clients;
         this.employeeList = employees;
       },
-      error: (ex) => {
+      error: (ex: ApiError) => {
         console.error('Erro ao carregar dados iniciais:', ex);
         this.toast.error('Erro ao carregar lista de clientes e funcionários!');
       }
@@ -101,7 +102,7 @@ employeeList: Employee [] = []
           this.toast.success('Serviço cadastrado com sucesso!');
           this.route.navigate(['/services']);
         },
-        error: (ex) => {
+        error: (ex: ApiError) => {
           console.error('Erro ao cadastrar serviço:', ex);
           const msg = ex.error?.message || 'Erro ao cadastrar serviço!';
           this.toast.error(msg);

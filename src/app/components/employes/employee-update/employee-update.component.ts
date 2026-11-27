@@ -1,4 +1,5 @@
 import { Component, OnInit, inject, DestroyRef } from '@angular/core';
+import { ApiError } from 'src/app/models/api-error';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
@@ -42,12 +43,12 @@ export class EmployeeUpdateComponent implements OnInit {
   readonly password = new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.minLength(4)] });
 
   ngOnInit(): void {
-    this.employee.id = this.activeRoute.snapshot.paramMap.get('id');
+    this.employee.id = this.activeRoute.snapshot.paramMap.get('id') ?? '';
     this.findById();
   }
 
   findById(): void {
-    this.service.findById(this.employee.id)
+    this.service.findById(this.employee.id ?? '')
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (resposta) => {
@@ -60,7 +61,7 @@ export class EmployeeUpdateComponent implements OnInit {
           this.email.setValue(this.employee.email || '');
           this.password.setValue(this.employee.password || '');
         },
-        error: (ex) => {
+        error: (ex: ApiError) => {
           console.error('Erro ao buscar funcionário:', ex);
           this.toast.error('Erro ao carregar dados do funcionário!');
         }
@@ -86,7 +87,7 @@ export class EmployeeUpdateComponent implements OnInit {
           this.toast.success('Funcionário atualizado com sucesso!');
           this.route.navigate(['/employees']);
         },
-        error: (ex) => {
+        error: (ex: ApiError) => {
           console.error('Erro ao atualizar funcionário:', ex);
           const msg = ex.error?.message || 'Erro ao atualizar funcionário!';
           this.toast.error(msg);

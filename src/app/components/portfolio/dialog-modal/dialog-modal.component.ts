@@ -2,8 +2,25 @@ import { Component, OnInit } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
-import { modelhabilidadeData } from 'src/app/data/habilidadesData';
-import { modelDialogData } from 'src/app/data/modelDialogData';
+import { modelhabilidadeData } from '../../../data/habilidadesData';
+import { modelDialogData } from '../../../data/modelDialogData';
+
+export interface ExperienciaItem {
+  id: string;
+  title: string;
+  dataInicio: string;
+  dataFim: string;
+  status: string;
+  cargo: string;
+  atividades?: string[];
+  descricao?: string;
+}
+
+export interface HabilidadeItem {
+  id: string;
+  habil: string;
+  descricao2: string;
+}
 
 @Component({
   selector: 'app-dialog-modal',
@@ -23,7 +40,7 @@ export class DialogModalComponent implements OnInit {
   dataFim = '';
   status = '';
   cargo = '';
-  atividades: any[] = [];
+  atividades: string[] = [];
   descricao = '';
 
   capturaId: string | null = null;
@@ -35,50 +52,50 @@ export class DialogModalComponent implements OnInit {
   displayHabilidade = 'article-row-2';
   buttonHabil = 'buttonNone1';
 
-  list: any[] = modelDialogData;
-  listHabilidade: any[] = modelhabilidadeData;
-  listModal: any[] = [];
+  list: ExperienciaItem[] = modelDialogData as ExperienciaItem[];
+  listHabilidade: HabilidadeItem[] = modelhabilidadeData as HabilidadeItem[];
+  listModal: ExperienciaItem[] = [];
 
   ngOnInit(): void {
-
-    if (this.resp != '1') {
+    if (this.resp !== '1') {
       this.modalConhecimento();
     } else {
       this.modalExperiencia();
     }
   }
 
-  modalExperiencia() {
+  modalExperiencia(): void {
     this.mudarDisplayHabilidade();
-    const modalResult = this.list.filter(article => {
-      return article.id === this.capturaId
-    })
-    modalResult.forEach(element => {
-      this.title      = element.title
-      this.dataInicio = element.dataInicio
-      this.dataFim    = element.dataFim
-      this.status     = element.status
-      this.cargo      = element.cargo
-      this.atividades = element.atividades
-      this.descricao  = element.descricao
-    });
+    this.list
+      .filter(article => article.id === this.capturaId)
+      .forEach(element => {
+        this.title = element.title;
+        this.dataInicio = element.dataInicio;
+        this.dataFim = element.dataFim;
+        this.status = element.status;
+        this.cargo = element.cargo;
+        this.atividades = element.atividades ?? [];
+        this.descricao = element.descricao ?? '';
+      });
   }
-  modalConhecimento() {
+
+  modalConhecimento(): void {
     this.mudarDisplayExperiencia();
-    const modalResult = this.listHabilidade.filter(article => {
-      return article.id === this.capturaHablidade
-    })
-    modalResult.forEach(element => {
-      this.title     = element.habil
-      this.descricao = element.descricao2
-    });
+    this.listHabilidade
+      .filter(article => article.id === this.capturaHablidade)
+      .forEach(element => {
+        this.title = element.habil;
+        this.descricao = element.descricao2;
+      });
   }
-  mudarDisplayExperiencia() {
+
+  mudarDisplayExperiencia(): void {
     this.displayExperiencia = 'none';
-    this.buttonExp          = 'none'
+    this.buttonExp = 'none';
   }
-  mudarDisplayHabilidade() {
+
+  mudarDisplayHabilidade(): void {
     this.displayHabilidade = 'none';
-    this.buttonHabil       = 'none'
+    this.buttonHabil = 'none';
   }
 }

@@ -1,4 +1,5 @@
 import { Component, OnInit, viewChild, inject, DestroyRef } from '@angular/core';
+import { ApiError } from 'src/app/models/api-error';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterModule } from '@angular/router';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
@@ -51,7 +52,7 @@ export class ServicePetListComponent implements OnInit {
           this.dataSource = new MatTableDataSource<ServicePet>(this.ELEMENT_DATA);
           this.dataSource.paginator = this.paginator() ?? null;
         },
-        error: (ex) => {
+        error: (ex: ApiError) => {
           console.error('Erro ao listar serviços:', ex);
         }
       });
@@ -62,48 +63,31 @@ export class ServicePetListComponent implements OnInit {
     this.dataSource.filter = filterValue.trim().toLowerCase();
   }
 
-  retornaPrioridade(priority: any): string{
-    switch(priority){
-      case 0:
-        return 'BAIXA'
-        break;
-      case 1:
-        return 'MEDIA'
-        break;
-      case  2: 
-        return 'ALTA'
-        break;
-        default:
-          return 'SEM PRIORIDADE'
-    }
+  private static readonly PRIORIDADE_MAP: Record<string, string> = {
+    '0': 'BAIXA',
+    '1': 'MEDIA',
+    '2': 'ALTA'
+  };
+
+  private static readonly STATUS_MAP: Record<string, string> = {
+    '0': 'ABERTO',
+    '1': 'ANDAMENTO',
+    '2': 'ENCERRADO'
+  };
+  retornaPrioridade(priority: number | string): string {
+    return ServicePetListComponent.PRIORIDADE_MAP[String(priority)] ?? 'SEM PRIORIDADE';
   }
-  retornaStatus(status: any): string{
-    switch(status){
-      case 0:
-        return 'ABERTO'
-        break;
-      case 1:
-        return 'ANDAMENTO'
-        break;
-      case  2: 
-        return 'ENCERRADO'
-        break;
-        default:
-          return 'SEM STATUS'
-    }
+
+  retornaStatus(status: number | string): string {
+    return ServicePetListComponent.STATUS_MAP[String(status)] ?? 'SEM STATUS';
   }
-  filterByStatus(status: any): void{
-    let list: ServicePet[] = [];
-    this.ELEMENT_DATA.forEach(element => {
-      if(element.status === status)
-          list.push(element);
-    });
-    this.FILTER_SERVICE = list;
+
+  filterByStatus(status: number | string): void {
+    this.FILTER_SERVICE = this.ELEMENT_DATA.filter(element => String(element.status) === String(status));
     this.dataSource = new MatTableDataSource<ServicePet>(this.FILTER_SERVICE);
     this.dataSource.paginator = this.paginator() ?? null;
   }
-
-  delete(id: any): void {
+  delete(id: number | string): void {
     if (confirm('Deseja realmente excluir este serviço?')) {
       this.service.delete(id)
         .subscribe({
@@ -111,7 +95,7 @@ export class ServicePetListComponent implements OnInit {
             this.toast.success('Serviço excluído com sucesso!');
             this.findAll();
           },
-          error: (ex) => {
+          error: (ex: ApiError) => {
             console.error('Erro ao excluir serviço:', ex);
             const msg = ex.error?.message || 'Erro ao excluir serviço!';
             this.toast.error(msg);

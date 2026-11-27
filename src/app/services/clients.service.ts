@@ -1,14 +1,16 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { Observable, of, throwError } from 'rxjs';
 import { delay } from 'rxjs/operators';
 import { Client } from '../models/modelClient';
 import { INITIAL_CLIENTS } from '../data/clientsData';
+import { STORAGE } from './storage.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ClientsService {
 
+  private readonly storage = inject(STORAGE);
   private readonly STORAGE_KEY = 'lojaservicepet_clients';
 
   constructor() {
@@ -16,18 +18,17 @@ export class ClientsService {
   }
 
   private ensureInitialData(): void {
-    if (!localStorage.getItem(this.STORAGE_KEY)) {
-      localStorage.setItem(this.STORAGE_KEY, JSON.stringify(INITIAL_CLIENTS));
+    if (!this.storage.getItem(this.STORAGE_KEY)) {
+      this.storage.setJson(this.STORAGE_KEY, INITIAL_CLIENTS);
     }
   }
 
   private getStoredClients(): Client[] {
-    const data = localStorage.getItem(this.STORAGE_KEY);
-    return data ? JSON.parse(data) : [...INITIAL_CLIENTS];
+    return this.storage.getJson<Client[]>(this.STORAGE_KEY, [...INITIAL_CLIENTS]);
   }
 
   private saveClients(clients: Client[]): void {
-    localStorage.setItem(this.STORAGE_KEY, JSON.stringify(clients));
+    this.storage.setJson(this.STORAGE_KEY, clients);
   }
 
   findAll(): Observable<Client[]> {

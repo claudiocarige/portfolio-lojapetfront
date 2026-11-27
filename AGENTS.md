@@ -6,6 +6,7 @@ Estas regras são IMPERATIVAS e devem ser seguidas em todo turno:
 2. **Planejamento Atômico:** Toda tarefa deve ser precedida de um plano detalhado dividido em pequenas subtarefas sequenciais.
 3. **Controle de Terminal:** A IA deve SEMPRE solicitar autorização específica antes de rodar qualquer comando no terminal (`shell_exec`, `run_command` ou similares).
 4. **Revisão Pré-Voo:** Antes de iniciar qualquer subtarefa, a IA deve revisar brevemente o plano para garantir que ele ainda faz sentido com o estado atual do repositório.
+5. **Arquivo de Task Obrigatório:** Todo planejamento deve gerar um arquivo em `docs/tasks/` com o nome `TASK-[numero_item_refatoracao].md` (ex.: `TASK-2.9.md`, conforme o item de `docs/planning/REFATORACAO_PARTE_01.md`). O arquivo deve ser autocontido (contexto, requisitos, decisões, subtarefas, validação e critérios de aceite) para poder ser executado por outro modelo. Criar o arquivo de task faz parte do planejamento e não substitui a autorização explícita para alterar código.
 
 ## Protocolo de Inicialização (Boot SDD)
 Ao iniciar qualquer tarefa ou subtarefa, o agente DEVE:

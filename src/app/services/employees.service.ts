@@ -1,14 +1,16 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { Observable, of, throwError } from 'rxjs';
 import { delay } from 'rxjs/operators';
 import { Employee } from '../models/modelEmployee';
 import { INITIAL_EMPLOYEES } from '../data/employeesData';
+import { STORAGE } from './storage.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class EmployeesService {
 
+  private readonly storage = inject(STORAGE);
   private readonly STORAGE_KEY = 'lojaservicepet_employees';
 
   constructor() {
@@ -16,18 +18,17 @@ export class EmployeesService {
   }
 
   private ensureInitialData(): void {
-    if (!localStorage.getItem(this.STORAGE_KEY)) {
-      localStorage.setItem(this.STORAGE_KEY, JSON.stringify(INITIAL_EMPLOYEES));
+    if (!this.storage.getItem(this.STORAGE_KEY)) {
+      this.storage.setJson(this.STORAGE_KEY, INITIAL_EMPLOYEES);
     }
   }
 
   private getStoredEmployees(): Employee[] {
-    const data = localStorage.getItem(this.STORAGE_KEY);
-    return data ? JSON.parse(data) : [...INITIAL_EMPLOYEES];
+    return this.storage.getJson<Employee[]>(this.STORAGE_KEY, [...INITIAL_EMPLOYEES]);
   }
 
   private saveEmployees(employees: Employee[]): void {
-    localStorage.setItem(this.STORAGE_KEY, JSON.stringify(employees));
+    this.storage.setJson(this.STORAGE_KEY, employees);
   }
 
   findAll(): Observable<Employee[]> {

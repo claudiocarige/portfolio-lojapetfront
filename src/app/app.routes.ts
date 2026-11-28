@@ -111,6 +111,11 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./components/servicePet/service-pet-update/service-pet-update.component').then(m => m.ServicePetUpdateComponent)
       },
+      {
+        path: 'services/delete/:id',
+        loadComponent: () =>
+          import('./components/servicePet/service-pet-delete/service-pet-delete.component').then(m => m.ServicePetDeleteComponent)
+      },
 
       // Rota de contato
       {

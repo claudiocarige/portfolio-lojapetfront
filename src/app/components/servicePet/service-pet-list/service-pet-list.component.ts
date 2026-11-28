@@ -8,7 +8,11 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatButtonModule } from '@angular/material/button';
-import { ServicePet } from '@app/models/modelServicePet';
+import {
+  ServicePet,
+  formatServicePetPriority,
+  formatServicePetStatus
+} from '@app/models/modelServicePet';
 import { ServicePetService } from '@app/services/service-pet.service';
 import { ToastService } from '@app/services/toast.service';
 
@@ -63,23 +67,12 @@ export class ServicePetListComponent implements OnInit {
     this.dataSource.filter = filterValue.trim().toLowerCase();
   }
 
-  private static readonly PRIORIDADE_MAP: Record<string, string> = {
-    '0': 'BAIXA',
-    '1': 'MEDIA',
-    '2': 'ALTA'
-  };
-
-  private static readonly STATUS_MAP: Record<string, string> = {
-    '0': 'ABERTO',
-    '1': 'ANDAMENTO',
-    '2': 'ENCERRADO'
-  };
   retornaPrioridade(priority: number | string): string {
-    return ServicePetListComponent.PRIORIDADE_MAP[String(priority)] ?? 'SEM PRIORIDADE';
+    return formatServicePetPriority(priority);
   }
 
   retornaStatus(status: number | string): string {
-    return ServicePetListComponent.STATUS_MAP[String(status)] ?? 'SEM STATUS';
+    return formatServicePetStatus(status);
   }
 
   filterByStatus(status: number | string): void {
@@ -87,22 +80,8 @@ export class ServicePetListComponent implements OnInit {
     this.dataSource = new MatTableDataSource<ServicePet>(this.FILTER_SERVICE);
     this.dataSource.paginator = this.paginator() ?? null;
   }
-  delete(id: number | string): void {
-    if (confirm('Deseja realmente excluir este serviço?')) {
-      this.service.delete(id)
-        .subscribe({
-          next: () => {
-            this.toast.success('Serviço excluído com sucesso!');
-            this.findAll();
-          },
-          error: (ex: ApiError) => {
-            const msg = ex.error?.message || 'Erro ao excluir serviço!';
-            this.toast.error(msg);
-          }
-        });
-    }
-  }
-  refreshLimpar():void{
-    location.reload()
+
+  refreshLimpar(): void {
+    location.reload();
   }
 }

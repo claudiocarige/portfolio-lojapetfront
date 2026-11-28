@@ -7,12 +7,12 @@
     <h3 class="margin-lable">Perfil:</h3>
     <section class="section">
       <label class="margin">
-        <input (click)="addPerfil('ADMIN')" [checked]="clientForm.get('profile')?.value?.includes('ADMIN')" type="checkbox">
+        <input (click)="addPerfil('ADMIN')" [checked]="clientForm.controls.profile.value.includes('ADMIN')" type="checkbox">
         <span></span>
         <p>ADMIN</p>
       </label>
       <label class="margin">
-        <input (click)="addPerfil('CLIENTE')" [checked]="clientForm.get('profile')?.value?.includes('CLIENTE')" type="checkbox">
+        <input (click)="addPerfil('CLIENTE')" [checked]="clientForm.controls.profile.value.includes('CLIENTE')" type="checkbox">
         <span></span>
         <p>CLIENTE</p>
       </label>
@@ -63,7 +63,7 @@
     </mat-form-field>
     <div class="button-event">
       <button type="button" routerLink="../" mat-stroked-button color="warn">Cancelar</button>
-      <button type="button" (click)="create()" [disabled]="!clientForm.valid" mat-flat-button color="primary">Cadastrar</button>
+      <button type="button" (click)="create()" [disabled]="clientForm.invalid" mat-flat-button color="primary">Cadastrar</button>
     </div>
     <footer class="tec-footer">
       <p>&copy;by Cláudio Carigé</p>

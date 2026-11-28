@@ -2,13 +2,12 @@ import { Component, OnInit, inject, DestroyRef } from '@angular/core';
 import { ApiError } from '@app/models/api-error';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { forkJoin } from 'rxjs';
-import { RouterModule } from '@angular/router';
-import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router, RouterModule } from '@angular/router';
+import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatButtonModule } from '@angular/material/button';
-import { Router } from '@angular/router';
 import { Client } from '@app/models/modelClient';
 import { Employee } from '@app/models/modelEmployee';
 import { ServicePet } from '@app/models/modelServicePet';
@@ -32,32 +31,25 @@ import { ToastService } from '@app/services/toast.service';
 })
 export class ServicePetCreateComponent implements OnInit {
 
-  servicePet: ServicePet = {
-    priority:     "",
-    status:       "",
-    title:        "",
-    comments:     "",
-    client:       "",
-    employee:     "", 
-    nameClient:   "",
-    nameEmploye:  ""
-  }
-clientList:     Client [] = []
-employeeList: Employee [] = []
+  clientList: Client[] = [];
+  employeeList: Employee[] = [];
 
-  readonly priority = new FormControl('', { nonNullable: true, validators: [Validators.required] });
-  readonly status = new FormControl('', { nonNullable: true, validators: [Validators.required] });
-  readonly title = new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.minLength(6)] });
-  readonly clientValida = new FormControl('', { nonNullable: true, validators: [Validators.required] });
-  readonly employeeValida = new FormControl('', { nonNullable: true, validators: [Validators.required] });
-  readonly descri = new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.minLength(20)] });
-
+  private readonly fb = inject(NonNullableFormBuilder);
   private readonly clientService = inject(ClientsService);
   private readonly employeeService = inject(EmployeesService);
   private readonly servicePetService = inject(ServicePetService);
   private readonly route = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
   private readonly toast = inject(ToastService);
+
+  readonly servicePetForm = this.fb.group({
+    priority: ['', [Validators.required]],
+    status: ['', [Validators.required]],
+    title: ['', [Validators.required, Validators.minLength(6)]],
+    client: this.fb.control<number | string>('', [Validators.required]),
+    employee: this.fb.control<number | string>('', [Validators.required]),
+    comments: ['', [Validators.required, Validators.minLength(20)]]
+  });
 
   ngOnInit(): void {
     this.loadInitialData();
@@ -81,19 +73,11 @@ employeeList: Employee [] = []
   }
 
   create(): void {
-    if (!this.validaForm()) {
+    if (this.servicePetForm.invalid) {
       return;
     }
 
-    const newServicePet: ServicePet = {
-      ...this.servicePet,
-      title: this.title.value,
-      status: this.status.value,
-      priority: this.priority.value,
-      client: this.clientValida.value,
-      employee: this.employeeValida.value,
-      comments: this.descri.value
-    };
+    const newServicePet: ServicePet = this.servicePetForm.getRawValue();
 
     this.servicePetService.create(newServicePet)
       .subscribe({
@@ -106,14 +90,5 @@ employeeList: Employee [] = []
           this.toast.error(msg);
         }
       });
-  }
-
-  validaForm(): boolean {
-    return this.priority.valid && 
-           this.status.valid && 
-           this.title.valid && 
-           this.clientValida.valid &&
-           this.employeeValida.valid && 
-           this.descri.valid;               
   }
 }

@@ -3,7 +3,7 @@ import { ApiError } from '@app/models/api-error';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { forkJoin } from 'rxjs';
 import { RouterModule, ActivatedRoute, Router } from '@angular/router';
-import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
@@ -44,13 +44,7 @@ export class ServicePetUpdateComponent implements OnInit {
 clientList:     Client [] = []
 employeeList: Employee [] = []
 
-  readonly priority = new FormControl('', { nonNullable: true, validators: [Validators.required] });
-  readonly status = new FormControl('', { nonNullable: true, validators: [Validators.required] });
-  readonly title = new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.minLength(4)] });
-  readonly clientValida = new FormControl('', { nonNullable: true, validators: [Validators.required] });
-  readonly employeeValida = new FormControl('', { nonNullable: true, validators: [Validators.required] });
-  readonly descri = new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.minLength(10)] });
-
+  private readonly fb = inject(NonNullableFormBuilder);
   private readonly clientService = inject(ClientsService);
   private readonly employeeService = inject(EmployeesService);
   private readonly servicePetService = inject(ServicePetService);
@@ -58,6 +52,15 @@ employeeList: Employee [] = []
   private readonly actvateRoute = inject(ActivatedRoute);
   private readonly destroyRef = inject(DestroyRef);
   private readonly toast = inject(ToastService);
+
+  readonly servicePetForm = this.fb.group({
+    priority: ['', [Validators.required]],
+    status: ['', [Validators.required]],
+    title: ['', [Validators.required, Validators.minLength(4)]],
+    client: this.fb.control<number | string>('', [Validators.required]),
+    employee: this.fb.control<number | string>('', [Validators.required]),
+    comments: ['', [Validators.required, Validators.minLength(10)]]
+  });
 
   ngOnInit(): void {
     this.servicePet.id = this.actvateRoute.snapshot.paramMap.get('id') ?? '';
@@ -76,12 +79,14 @@ employeeList: Employee [] = []
         this.clientList = clients;
         this.employeeList = employees;
         this.servicePet = servicePet;
-        this.priority.setValue(String(servicePet.priority));
-        this.status.setValue(String(servicePet.status));
-        this.title.setValue(servicePet.title);
-        this.clientValida.setValue(String(servicePet.client));
-        this.employeeValida.setValue(String(servicePet.employee));
-        this.descri.setValue(servicePet.comments);
+        this.servicePetForm.patchValue({
+          priority: String(servicePet.priority),
+          status: String(servicePet.status),
+          title: servicePet.title,
+          client: servicePet.client,
+          employee: servicePet.employee,
+          comments: servicePet.comments
+        });
       },
       error: (ex: ApiError) => {
         this.toast.error(ex.error?.message || 'Erro ao carregar dados do serviço!');
@@ -90,18 +95,13 @@ employeeList: Employee [] = []
   }
 
   update(): void {
-    if (!this.validaForm()) {
+    if (this.servicePetForm.invalid) {
       return;
     }
 
     const updatedServicePet: ServicePet = {
       ...this.servicePet,
-      title: this.title.value,
-      status: this.status.value,
-      priority: this.priority.value,
-      client: this.clientValida.value,
-      employee: this.employeeValida.value,
-      comments: this.descri.value
+      ...this.servicePetForm.getRawValue()
     };
 
     this.servicePetService.update(updatedServicePet)
@@ -116,15 +116,6 @@ employeeList: Employee [] = []
         }
       });
   }
-
-validaForm(): boolean{
-  return this.priority.valid && 
-         this.status.valid && 
-         this.title.valid && 
-         this.clientValida.valid &&
-         this.employeeValida.valid && 
-         this.descri.valid;               
-}
 
   private static readonly PRIORIDADE_MAP: Record<string, string> = {
     '0': 'BAIXA',

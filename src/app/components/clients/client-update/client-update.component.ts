@@ -1,13 +1,11 @@
 import { Component, OnInit, inject, DestroyRef } from '@angular/core';
 import { ApiError } from '@app/models/api-error';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
-import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
-import { MatSelectModule } from '@angular/material/select';
 import { Router, ActivatedRoute, RouterModule } from '@angular/router';
 import { Client } from '@app/models/modelClient';
 import { ClientsService } from '@app/services/clients.service';
@@ -15,51 +13,48 @@ import { ToastService } from '@app/services/toast.service';
 
 @Component({
   selector: 'app-client-update',
-  imports: [RouterModule, MatFormFieldModule, MatInputModule, MatButtonModule, MatSelectModule, MatIconModule, MatCheckboxModule, ReactiveFormsModule],
+  imports: [RouterModule, MatFormFieldModule, MatInputModule, MatButtonModule, MatIconModule, ReactiveFormsModule],
   templateUrl: './client-update.component.html',
   styleUrl: './client-update.component.css'
 })
 export class ClientUpdateComponent implements OnInit {
 
+  private readonly fb = inject(NonNullableFormBuilder);
   private readonly service = inject(ClientsService);
   private readonly route = inject(Router);
   private readonly activeRoute = inject(ActivatedRoute);
   private readonly destroyRef = inject(DestroyRef);
   private readonly toast = inject(ToastService);
 
-  client: Client = {
-    id:           '',
-    name:         '',
-    cpf:          '',
-    email:        '',
-    password:     '',
-    profile:      [],
-    criationDate: ''
-  };
+  private clientId: number | string = '';
+  private criationDate?: string;
 
-  readonly name = new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.minLength(3)] });
-  readonly cpf = new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.minLength(11), Validators.maxLength(11)] });
-  readonly email = new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.email] });
-  readonly password = new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.minLength(4)] });
+  readonly clientForm = this.fb.group({
+    name: ['', [Validators.required, Validators.minLength(3)]],
+    cpf: ['', [Validators.required, Validators.minLength(11), Validators.maxLength(11)]],
+    email: ['', [Validators.required, Validators.email]],
+    password: ['', [Validators.required, Validators.minLength(4)]],
+    profile: this.fb.control<string[]>([])
+  });
 
   ngOnInit(): void {
-    this.client.id = this.activeRoute.snapshot.paramMap.get('id') ?? '';
+    this.clientId = this.activeRoute.snapshot.paramMap.get('id') ?? '';
     this.findById();
   }
 
   findById(): void {
-    this.service.findById(this.client.id ?? '')
+    this.service.findById(this.clientId)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (resposta) => {
-          this.client = {
-            ...resposta,
-            profile: resposta.profile || ['CLIENTE']
-          };
-          this.name.setValue(this.client.name || '');
-          this.cpf.setValue(this.client.cpf || '');
-          this.email.setValue(this.client.email || '');
-          this.password.setValue(this.client.password || '');
+          this.criationDate = resposta.criationDate;
+          this.clientForm.patchValue({
+            name: resposta.name || '',
+            cpf: resposta.cpf || '',
+            email: resposta.email || '',
+            password: resposta.password || '',
+            profile: [...(resposta.profile || ['CLIENTE'])]
+          });
         },
         error: (ex: ApiError) => {
           this.toast.error(ex.error?.message || 'Erro ao carregar dados do cliente!');
@@ -68,16 +63,14 @@ export class ClientUpdateComponent implements OnInit {
   }
 
   update(): void {
-    if (!this.validation()) {
+    if (this.clientForm.invalid) {
       return;
     }
 
     const updatedClient: Client = {
-      ...this.client,
-      name: this.name.value,
-      cpf: this.cpf.value,
-      email: this.email.value,
-      password: this.password.value
+      id: this.clientId,
+      criationDate: this.criationDate,
+      ...this.clientForm.getRawValue()
     };
 
     this.service.update(updatedClient)
@@ -94,18 +87,12 @@ export class ClientUpdateComponent implements OnInit {
   }
 
   addPerfil(profile: any): void {
-    if (this.client.profile.includes(profile)) {
-      this.client.profile = this.client.profile.filter(p => p !== profile);
+    const currentProfiles = this.clientForm.controls.profile.value;
+    if (currentProfiles.includes(profile)) {
+      this.clientForm.controls.profile.setValue(currentProfiles.filter(p => p !== profile));
     } else {
-      this.client.profile = [...this.client.profile, profile];
+      this.clientForm.controls.profile.setValue([...currentProfiles, profile]);
     }
-  }
-
-  validation(): boolean {
-    return this.name.valid && 
-           this.cpf.valid && 
-           this.email.valid && 
-           this.password.valid;
   }
 }
 

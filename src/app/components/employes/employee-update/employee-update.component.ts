@@ -1,5 +1,5 @@
 import { Component, OnInit, inject, DestroyRef } from '@angular/core';
-import { ApiError } from 'src/app/models/api-error';
+import { ApiError } from '@app/models/api-error';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
@@ -9,9 +9,9 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { Employee } from 'src/app/models/modelEmployee';
-import { EmployeesService } from 'src/app/services/employees.service';
-import { ToastService } from 'src/app/services/toast.service';
+import { Employee } from '@app/models/modelEmployee';
+import { EmployeesService } from '@app/services/employees.service';
+import { ToastService } from '@app/services/toast.service';
 
 @Component({
   selector: 'app-employee-update',
@@ -62,8 +62,7 @@ export class EmployeeUpdateComponent implements OnInit {
           this.password.setValue(this.employee.password || '');
         },
         error: (ex: ApiError) => {
-          console.error('Erro ao buscar funcionário:', ex);
-          this.toast.error('Erro ao carregar dados do funcionário!');
+          this.toast.error(ex.error?.message || 'Erro ao carregar dados do funcionário!');
         }
       });
   }
@@ -88,7 +87,6 @@ export class EmployeeUpdateComponent implements OnInit {
           this.route.navigate(['/employees']);
         },
         error: (ex: ApiError) => {
-          console.error('Erro ao atualizar funcionário:', ex);
           const msg = ex.error?.message || 'Erro ao atualizar funcionário!';
           this.toast.error(msg);
         }

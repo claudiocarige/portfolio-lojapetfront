@@ -1,5 +1,5 @@
 import { Component, OnInit, viewChild, inject, DestroyRef } from '@angular/core';
-import { ApiError } from 'src/app/models/api-error';
+import { ApiError } from '@app/models/api-error';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterModule } from '@angular/router';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
@@ -8,9 +8,9 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatButtonModule } from '@angular/material/button';
-import { ServicePet } from 'src/app/models/moodelServicePet';
-import { ServicePetService } from 'src/app/services/service-pet.service';
-import { ToastService } from 'src/app/services/toast.service';
+import { ServicePet } from '@app/models/modelServicePet';
+import { ServicePetService } from '@app/services/service-pet.service';
+import { ToastService } from '@app/services/toast.service';
 
 @Component({
   selector: 'app-service-pet-list',
@@ -53,7 +53,7 @@ export class ServicePetListComponent implements OnInit {
           this.dataSource.paginator = this.paginator() ?? null;
         },
         error: (ex: ApiError) => {
-          console.error('Erro ao listar serviços:', ex);
+          this.toast.error(ex.error?.message || 'Erro ao listar serviços!');
         }
       });
   }
@@ -96,7 +96,6 @@ export class ServicePetListComponent implements OnInit {
             this.findAll();
           },
           error: (ex: ApiError) => {
-            console.error('Erro ao excluir serviço:', ex);
             const msg = ex.error?.message || 'Erro ao excluir serviço!';
             this.toast.error(msg);
           }

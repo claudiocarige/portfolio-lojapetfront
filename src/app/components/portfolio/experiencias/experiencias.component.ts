@@ -23,9 +23,6 @@ export class ExperienciasComponent {
       panelClass: "dialog-responsivo"
     }
     const dialogRef = this.dialog.open(DialogModalComponent, configResponsiva);
-    dialogRef.afterClosed().subscribe(result => {
-      console.log(`Dialog result: ${result}`);
-    });
     dialogRef.componentInstance.capturaId = name;
     dialogRef.componentInstance.resp = resp;
   }

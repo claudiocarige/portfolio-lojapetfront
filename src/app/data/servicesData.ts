@@ -1,4 +1,4 @@
-import { ServicePet } from '../models/moodelServicePet';
+import { ServicePet } from '../models/modelServicePet';
 
 export const INITIAL_SERVICES_PET: ServicePet[] = [
   {

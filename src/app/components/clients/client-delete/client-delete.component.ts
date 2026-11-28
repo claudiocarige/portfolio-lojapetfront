@@ -1,5 +1,5 @@
 import { Component, OnInit, inject, DestroyRef } from '@angular/core';
-import { ApiError } from 'src/app/models/api-error';
+import { ApiError } from '@app/models/api-error';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
@@ -9,9 +9,9 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { Router, ActivatedRoute, RouterModule } from '@angular/router';
-import { Client } from 'src/app/models/modelClient';
-import { ClientsService } from 'src/app/services/clients.service';
-import { ToastService } from 'src/app/services/toast.service';
+import { Client } from '@app/models/modelClient';
+import { ClientsService } from '@app/services/clients.service';
+import { ToastService } from '@app/services/toast.service';
 
 @Component({
   selector: 'app-client-delete',
@@ -52,8 +52,7 @@ export class ClientDeleteComponent implements OnInit {
           this.client = resposta;
         },
         error: (ex: ApiError) => {
-          console.error('Erro ao buscar cliente:', ex);
-          this.toast.error('Erro ao carregar dados do cliente!');
+          this.toast.error(ex.error?.message || 'Erro ao carregar dados do cliente!');
         }
       });
   }
@@ -66,7 +65,6 @@ export class ClientDeleteComponent implements OnInit {
           this.route.navigate(['/clients']);
         },
         error: (ex: ApiError) => {
-          console.error('Erro ao deletar cliente:', ex);
           const msg = ex.error?.message || 'Erro ao deletar cliente!';
           this.toast.error(msg);
         }

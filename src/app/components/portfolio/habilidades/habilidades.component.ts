@@ -21,9 +21,6 @@ export class HabilidadesComponent {
       panelClass: "dialog-responsivo-habil"
     }
     const dialogRef = this.dialog.open(DialogModalComponent, configResponsiva);
-    dialogRef.afterClosed().subscribe(result => {
-      console.log(`Dialog result: ${result}`);
-    });
     dialogRef.componentInstance.capturaHablidade = name;
     dialogRef.componentInstance.resp             = resp;
   }

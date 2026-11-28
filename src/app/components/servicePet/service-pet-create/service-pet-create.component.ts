@@ -1,5 +1,5 @@
 import { Component, OnInit, inject, DestroyRef } from '@angular/core';
-import { ApiError } from 'src/app/models/api-error';
+import { ApiError } from '@app/models/api-error';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { forkJoin } from 'rxjs';
 import { RouterModule } from '@angular/router';
@@ -9,13 +9,13 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatButtonModule } from '@angular/material/button';
 import { Router } from '@angular/router';
-import { Client } from 'src/app/models/modelClient';
-import { Employee } from 'src/app/models/modelEmployee';
-import { ServicePet } from 'src/app/models/moodelServicePet';
-import { ClientsService } from 'src/app/services/clients.service';
-import { EmployeesService } from 'src/app/services/employees.service';
-import { ServicePetService } from 'src/app/services/service-pet.service';
-import { ToastService } from 'src/app/services/toast.service';
+import { Client } from '@app/models/modelClient';
+import { Employee } from '@app/models/modelEmployee';
+import { ServicePet } from '@app/models/modelServicePet';
+import { ClientsService } from '@app/services/clients.service';
+import { EmployeesService } from '@app/services/employees.service';
+import { ServicePetService } from '@app/services/service-pet.service';
+import { ToastService } from '@app/services/toast.service';
 
 @Component({
   selector: 'app-service-pet-create',
@@ -75,8 +75,7 @@ employeeList: Employee [] = []
         this.employeeList = employees;
       },
       error: (ex: ApiError) => {
-        console.error('Erro ao carregar dados iniciais:', ex);
-        this.toast.error('Erro ao carregar lista de clientes e funcionários!');
+        this.toast.error(ex.error?.message || 'Erro ao carregar lista de clientes e funcionários!');
       }
     });
   }
@@ -103,7 +102,6 @@ employeeList: Employee [] = []
           this.route.navigate(['/services']);
         },
         error: (ex: ApiError) => {
-          console.error('Erro ao cadastrar serviço:', ex);
           const msg = ex.error?.message || 'Erro ao cadastrar serviço!';
           this.toast.error(msg);
         }

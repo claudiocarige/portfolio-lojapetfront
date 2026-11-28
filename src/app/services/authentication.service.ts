@@ -14,11 +14,6 @@ export class AuthenticationService {
 
   private readonly storage = inject(STORAGE);
 
-    //  authentication(cred: Credentials){
-    // return this.http.post(`${API_URL.urlBase}/login`, cred, {
-    //    observe: 'response',
-    //    responseType: 'text'
-    // });
   authentication(cred: Credentials): Observable<HttpResponse<string>> {
     const email = cred.email?.trim().toLowerCase();
     const password = cred.password?.trim();

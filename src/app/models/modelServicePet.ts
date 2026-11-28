@@ -14,3 +14,23 @@ export interface ServicePet {
   nameClient?: string;
   nameEmploye?: string;
 }
+
+const SERVICE_PET_PRIORITY_MAP: Record<string, string> = {
+  '0': 'BAIXA',
+  '1': 'MEDIA',
+  '2': 'ALTA'
+};
+
+const SERVICE_PET_STATUS_MAP: Record<string, string> = {
+  '0': 'ABERTO',
+  '1': 'ANDAMENTO',
+  '2': 'ENCERRADO'
+};
+
+export function formatServicePetPriority(priority: ServicePetPriority): string {
+  return SERVICE_PET_PRIORITY_MAP[String(priority)] ?? 'SEM PRIORIDADE';
+}
+
+export function formatServicePetStatus(status: ServicePetStatus): string {
+  return SERVICE_PET_STATUS_MAP[String(status)] ?? 'SEM STATUS';
+}

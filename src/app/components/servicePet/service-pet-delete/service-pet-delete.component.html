@@ -1,0 +1,50 @@
+<div class="container">
+    <h2 class="title-create">Deletar Serviço</h2>
+    <div class="width-img central">
+        <img src="../../../../assets/img/logoPetStar.svg" alt="Imagem da logo marca remete a uma pata de Pet">
+    </div>
+    <form class="form">
+        <mat-form-field class="width-full" appearance="outline">
+            <mat-label>Título do Serviço</mat-label>
+            <input [value]="servicePet().title" [disabled]="true" matInput aria-label="Título do Serviço">
+        </mat-form-field>
+        <div class="status-prioridade">
+            <mat-form-field class="selecao" appearance="outline">
+                <mat-label>Status</mat-label>
+                <input [value]="statusLabel()" [disabled]="true" matInput aria-label="Status">
+            </mat-form-field>
+            <mat-form-field class="selecao ajusteLeft" appearance="outline">
+                <mat-label>Prioridade</mat-label>
+                <input [value]="priorityLabel()" [disabled]="true" matInput aria-label="Prioridade">
+            </mat-form-field>
+        </div>
+        <div class="pessoa">
+            <mat-form-field class="selecao" appearance="outline">
+                <mat-label>Cliente</mat-label>
+                <input [value]="servicePet().nameClient ?? ''" [disabled]="true" matInput aria-label="Cliente">
+            </mat-form-field>
+            <mat-form-field class="selecao ajusteLeft" appearance="outline">
+                <mat-label>Funcionário</mat-label>
+                <input [value]="servicePet().nameEmploye ?? ''" [disabled]="true" matInput aria-label="Funcionário">
+            </mat-form-field>
+        </div>
+        <mat-form-field class="width-full" appearance="outline">
+            <mat-label>Descrição</mat-label>
+            <textarea [value]="servicePet().comments" [disabled]="true" class="descricao" matInput aria-label="Descrição"></textarea>
+        </mat-form-field>
+        <div class="check">
+            <p>Por favor digite "<span class="check-span">{{ servicePet().title }}</span>" para liberar a exclusão!</p>
+            <mat-form-field appearance="outline">
+                <mat-label>Título do Serviço</mat-label>
+                <input [formControl]="checkControl" matInput placeholder="Digite aqui" aria-label="Confirmação do título do serviço">
+            </mat-form-field>
+        </div>
+        <div class="button-event">
+            <button type="button" routerLink="../../" mat-stroked-button color="warn">Cancelar</button>
+            <button type="button" (click)="delete()" [disabled]="!canDelete()" mat-flat-button color="primary">Deletar</button>
+        </div>
+    </form>
+    <footer class="serv-footer">
+        <p>&copy;by Cláudio Carigé</p>
+    </footer>
+</div>

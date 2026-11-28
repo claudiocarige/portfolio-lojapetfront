@@ -10,7 +10,11 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatButtonModule } from '@angular/material/button';
 import { Client } from '@app/models/modelClient';
 import { Employee } from '@app/models/modelEmployee';
-import { ServicePet } from '@app/models/modelServicePet';
+import {
+  ServicePet,
+  formatServicePetPriority,
+  formatServicePetStatus
+} from '@app/models/modelServicePet';
 import { ClientsService } from '@app/services/clients.service';
 import { EmployeesService } from '@app/services/employees.service';
 import { ServicePetService } from '@app/services/service-pet.service';
@@ -117,22 +121,11 @@ employeeList: Employee [] = []
       });
   }
 
-  private static readonly PRIORIDADE_MAP: Record<string, string> = {
-    '0': 'BAIXA',
-    '1': 'MEDIA',
-    '2': 'ALTA'
-  };
-
-  private static readonly STATUS_MAP: Record<string, string> = {
-    '0': 'ABERTO',
-    '1': 'ANDAMENTO',
-    '2': 'ENCERRADO'
-  };
   retornaPriority(priority: number | string): string {
-    return ServicePetUpdateComponent.PRIORIDADE_MAP[String(priority)] ?? 'SEM PRIORIDADE';
+    return formatServicePetPriority(priority);
   }
 
   retornaStatus(status: number | string): string {
-    return ServicePetUpdateComponent.STATUS_MAP[String(status)] ?? 'SEM STATUS';
+    return formatServicePetStatus(status);
   }
 }

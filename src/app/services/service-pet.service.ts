@@ -1,7 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { Observable, of, throwError } from 'rxjs';
 import { delay } from 'rxjs/operators';
-import { ServicePet } from '../models/moodelServicePet';
+import { ServicePet } from '../models/modelServicePet';
 import { Client } from '../models/modelClient';
 import { Employee } from '../models/modelEmployee';
 import { INITIAL_SERVICES_PET } from '../data/servicesData';

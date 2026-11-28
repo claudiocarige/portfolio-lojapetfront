@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
-import { AuthenticationService } from 'src/app/services/authentication.service';
-import { ToastService } from 'src/app/services/toast.service';
+import { AuthenticationService } from '@app/services/authentication.service';
+import { ToastService } from '@app/services/toast.service';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatListModule } from '@angular/material/list';
 import { MatIconModule } from '@angular/material/icon';

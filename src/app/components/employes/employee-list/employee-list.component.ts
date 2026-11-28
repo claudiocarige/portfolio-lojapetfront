@@ -1,13 +1,14 @@
 import { Component, OnInit, viewChild, inject, DestroyRef } from '@angular/core';
-import { ApiError } from 'src/app/models/api-error';
+import { ApiError } from '@app/models/api-error';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { RouterModule } from '@angular/router';
-import { Employee } from 'src/app/models/modelEmployee'
-import { EmployeesService } from 'src/app/services/employees.service';
+import { Employee } from '@app/models/modelEmployee'
+import { EmployeesService } from '@app/services/employees.service';
+import { ToastService } from '@app/services/toast.service';
 
 @Component({
   selector: 'app-employee-list',
@@ -19,6 +20,7 @@ export class EmployeeListComponent implements OnInit {
 
   private readonly service = inject(EmployeesService);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly toast = inject(ToastService);
   readonly paginator = viewChild(MatPaginator);
 
   ELEMENT_DATA: Employee[] = []
@@ -40,7 +42,7 @@ export class EmployeeListComponent implements OnInit {
           this.dataSource.paginator = this.paginator() ?? null;
         },
         error: (ex: ApiError) => {
-          console.error('Erro ao listar funcionários:', ex);
+          this.toast.error(ex.error?.message || 'Erro ao listar funcionários!');
         }
       });
   }

@@ -1,5 +1,5 @@
 import { Component, inject, DestroyRef } from '@angular/core';
-import { ApiError } from 'src/app/models/api-error';
+import { ApiError } from '@app/models/api-error';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterModule } from '@angular/router';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -10,9 +10,9 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { Router } from '@angular/router';
-import { Employee } from 'src/app/models/modelEmployee';
-import { EmployeesService } from 'src/app/services/employees.service';
-import { ToastService } from 'src/app/services/toast.service';
+import { Employee } from '@app/models/modelEmployee';
+import { EmployeesService } from '@app/services/employees.service';
+import { ToastService } from '@app/services/toast.service';
 
 @Component({
   selector: 'app-employee-create',
@@ -60,7 +60,6 @@ export class EmployeeCreateComponent {
         this.route.navigate(['/employees']);
       },
       error: (ex: ApiError) => {
-        console.error('Erro ao cadastrar funcionário:', ex);
         const msg = ex.error?.message || 'Erro ao cadastrar funcionário!';
         this.toast.error(msg);
       }

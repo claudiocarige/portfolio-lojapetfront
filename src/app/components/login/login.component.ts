@@ -1,9 +1,9 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { Credentials } from 'src/app/models/credentials';
-import { AuthenticationService } from 'src/app/services/authentication.service';
-import { ToastService } from 'src/app/services/toast.service';
+import { Credentials } from '@app/models/credentials';
+import { AuthenticationService } from '@app/services/authentication.service';
+import { ToastService } from '@app/services/toast.service';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';

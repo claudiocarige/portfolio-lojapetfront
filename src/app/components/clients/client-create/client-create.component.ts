@@ -1,18 +1,11 @@
-import { Component, OnInit, inject, DestroyRef } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { ApiError } from '@app/models/api-error';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { 
-  FormBuilder, FormControl, 
-  FormGroup, FormsModule, 
-  ReactiveFormsModule, Validators } from '@angular/forms';
-import { RouterModule } from '@angular/router';
+import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router, RouterModule } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
-import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
-import { MatSelectModule } from '@angular/material/select';
-import { Router } from '@angular/router';
 import { Client } from '@app/models/modelClient';
 import { ClientsService } from '@app/services/clients.service';
 import { ToastService } from '@app/services/toast.service';
@@ -24,69 +17,52 @@ import { ToastService } from '@app/services/toast.service';
     MatFormFieldModule,
     MatInputModule,
     MatButtonModule,
-    MatSelectModule,
     MatIconModule,
-    MatCheckboxModule,
-    FormsModule,
     ReactiveFormsModule
   ],
   templateUrl: './client-create.component.html',
   styleUrl: './client-create.component.css'
 })
-export class ClientCreateComponent implements OnInit {
+export class ClientCreateComponent {
 
-  private readonly fb = inject(FormBuilder);
+  private readonly fb = inject(NonNullableFormBuilder);
   private readonly service = inject(ClientsService);
   private readonly route = inject(Router);
   private readonly toast = inject(ToastService);
 
-  clientForm!: FormGroup;
-
-  ngOnInit(): void {
-    this.initializeForm();
-  }
-
-  initializeForm(): void {
-    this.clientForm = this.fb.group({
-      name: new FormControl('', [Validators.required, Validators.minLength(3)]),
-      cpf: new FormControl('', [Validators.required, Validators.minLength(11), Validators.maxLength(11)]),
-      email: new FormControl('', [Validators.required, Validators.email]),
-      password: new FormControl('', [Validators.required, Validators.minLength(6)]),
-      profile: new FormControl(['CLIENTE'])
-    });
-  }
+  readonly clientForm = this.fb.group({
+    name: ['', [Validators.required, Validators.minLength(3)]],
+    cpf: ['', [Validators.required, Validators.minLength(11), Validators.maxLength(11)]],
+    email: ['', [Validators.required, Validators.email]],
+    password: ['', [Validators.required, Validators.minLength(6)]],
+    profile: this.fb.control<string[]>(['CLIENTE'])
+  });
 
   create(): void {
-    if (this.clientForm.valid) {
-      const client: Client = this.clientForm.value;
-      this.service.create(client)
-        .subscribe({
-          next: () => {
-            this.toast.success('Cliente cadastrado com sucesso!');
-            this.route.navigate(['/clients']);
-          },
-          error: (ex: ApiError) => {
-            const msg = ex.error?.message || 'Erro ao cadastrar cliente!';
-            this.toast.error(msg);
-          }
-        });
+    if (this.clientForm.invalid) {
+      return;
     }
+
+    const client: Client = this.clientForm.getRawValue();
+    this.service.create(client)
+      .subscribe({
+        next: () => {
+          this.toast.success('Cliente cadastrado com sucesso!');
+          this.route.navigate(['/clients']);
+        },
+        error: (ex: ApiError) => {
+          const msg = ex.error?.message || 'Erro ao cadastrar cliente!';
+          this.toast.error(msg);
+        }
+      });
   }
 
   addPerfil(profile: any): void {
-    const currentProfiles = this.clientForm.get('profile')?.value || [];
+    const currentProfiles = this.clientForm.controls.profile.value;
     if (currentProfiles.includes(profile)) {
-      this.clientForm.patchValue({
-        profile: currentProfiles.filter((p: any) => p !== profile)
-      });
+      this.clientForm.controls.profile.setValue(currentProfiles.filter(p => p !== profile));
     } else {
-      this.clientForm.patchValue({
-        profile: [...currentProfiles, profile]
-      });
+      this.clientForm.controls.profile.setValue([...currentProfiles, profile]);
     }
-  }
-
-  validation(): boolean {
-    return this.clientForm.valid;
   }
 }

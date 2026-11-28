@@ -1,58 +1,42 @@
-import { Component, inject, DestroyRef } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { ApiError } from '@app/models/api-error';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { RouterModule } from '@angular/router';
-import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router, RouterModule } from '@angular/router';
+import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
-import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
-import { MatSelectModule } from '@angular/material/select';
-import { Router } from '@angular/router';
 import { Employee } from '@app/models/modelEmployee';
 import { EmployeesService } from '@app/services/employees.service';
 import { ToastService } from '@app/services/toast.service';
 
 @Component({
   selector: 'app-employee-create',
-  imports: [RouterModule, MatFormFieldModule, MatInputModule, MatButtonModule, MatSelectModule, MatIconModule, MatCheckboxModule, ReactiveFormsModule],
+  imports: [RouterModule, MatFormFieldModule, MatInputModule, MatButtonModule, MatIconModule, ReactiveFormsModule],
   templateUrl: './employee-create.component.html',
   styleUrl: './employee-create.component.css'
 })
 export class EmployeeCreateComponent {
 
+  private readonly fb = inject(NonNullableFormBuilder);
   private readonly service = inject(EmployeesService);
   private readonly route = inject(Router);
   private readonly toast = inject(ToastService);
 
-  employee: Employee = {
-    id:           '',
-    name:         '',
-    cpf:          '',
-    email:        '',
-    password:     '',
-    profile:      ['TECNICO'],
-    criationDate: ''
-  };
-
-  readonly name = new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.minLength(3)] });
-  readonly cpf = new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.minLength(11)] });
-  readonly email = new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.email] });
-  readonly password = new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.minLength(6)] });
+  readonly employeeForm = this.fb.group({
+    name: ['', [Validators.required, Validators.minLength(3)]],
+    cpf: ['', [Validators.required, Validators.minLength(11), Validators.maxLength(11)]],
+    email: ['', [Validators.required, Validators.email]],
+    password: ['', [Validators.required, Validators.minLength(6)]],
+    profile: this.fb.control<string[]>(['TECNICO'])
+  });
 
   create(): void {
-    if (!this.validation()) {
+    if (this.employeeForm.invalid) {
       return;
     }
 
-    const newEmployee: Employee = {
-      ...this.employee,
-      name: this.name.value,
-      cpf: this.cpf.value,
-      email: this.email.value,
-      password: this.password.value
-    };
+    const newEmployee: Employee = this.employeeForm.getRawValue();
 
     this.service.create(newEmployee).subscribe({
       next: () => {
@@ -67,14 +51,11 @@ export class EmployeeCreateComponent {
   }
 
   addPerfil(profile: any): void {
-    if (this.employee.profile.includes(profile)) {
-      this.employee.profile = this.employee.profile.filter(p => p !== profile);
+    const currentProfiles = this.employeeForm.controls.profile.value;
+    if (currentProfiles.includes(profile)) {
+      this.employeeForm.controls.profile.setValue(currentProfiles.filter(p => p !== profile));
     } else {
-      this.employee.profile = [...this.employee.profile, profile];
+      this.employeeForm.controls.profile.setValue([...currentProfiles, profile]);
     }
-  }
-
-  validation(): boolean {
-    return this.name.valid && this.cpf.valid && this.email.valid && this.password.valid;
   }
 }

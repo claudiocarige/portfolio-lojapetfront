@@ -1,13 +1,11 @@
 import { Component, OnInit, inject, DestroyRef } from '@angular/core';
 import { ApiError } from '@app/models/api-error';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
-import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
-import { MatSelectModule } from '@angular/material/select';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { Employee } from '@app/models/modelEmployee';
 import { EmployeesService } from '@app/services/employees.service';
@@ -15,51 +13,48 @@ import { ToastService } from '@app/services/toast.service';
 
 @Component({
   selector: 'app-employee-update',
-  imports: [RouterModule, MatFormFieldModule, MatInputModule, MatButtonModule, MatSelectModule, MatIconModule, MatCheckboxModule, ReactiveFormsModule],
+  imports: [RouterModule, MatFormFieldModule, MatInputModule, MatButtonModule, MatIconModule, ReactiveFormsModule],
   templateUrl: './employee-update.component.html',
   styleUrl: './employee-update.component.css'
 })
 export class EmployeeUpdateComponent implements OnInit {
 
+  private readonly fb = inject(NonNullableFormBuilder);
   private readonly service = inject(EmployeesService);
   private readonly route = inject(Router);
   private readonly activeRoute = inject(ActivatedRoute);
   private readonly destroyRef = inject(DestroyRef);
   private readonly toast = inject(ToastService);
 
-  employee: Employee = {
-    id:           '',
-    name:         '',
-    cpf:          '',
-    email:        '',
-    password:     '',
-    profile:      [],
-    criationDate: ''
-  };
+  private employeeId: number | string = '';
+  private criationDate?: string;
 
-  readonly name = new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.minLength(3)] });
-  readonly cpf = new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.minLength(11)] });
-  readonly email = new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.email] });
-  readonly password = new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.minLength(4)] });
+  readonly employeeForm = this.fb.group({
+    name: ['', [Validators.required, Validators.minLength(3)]],
+    cpf: ['', [Validators.required, Validators.minLength(11), Validators.maxLength(11)]],
+    email: ['', [Validators.required, Validators.email]],
+    password: ['', [Validators.required, Validators.minLength(4)]],
+    profile: this.fb.control<string[]>([])
+  });
 
   ngOnInit(): void {
-    this.employee.id = this.activeRoute.snapshot.paramMap.get('id') ?? '';
+    this.employeeId = this.activeRoute.snapshot.paramMap.get('id') ?? '';
     this.findById();
   }
 
   findById(): void {
-    this.service.findById(this.employee.id ?? '')
+    this.service.findById(this.employeeId)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (resposta) => {
-          this.employee = {
-            ...resposta,
-            profile: resposta.profile || ['TECNICO']
-          };
-          this.name.setValue(this.employee.name || '');
-          this.cpf.setValue(this.employee.cpf || '');
-          this.email.setValue(this.employee.email || '');
-          this.password.setValue(this.employee.password || '');
+          this.criationDate = resposta.criationDate;
+          this.employeeForm.patchValue({
+            name: resposta.name || '',
+            cpf: resposta.cpf || '',
+            email: resposta.email || '',
+            password: resposta.password || '',
+            profile: [...(resposta.profile || ['TECNICO'])]
+          });
         },
         error: (ex: ApiError) => {
           this.toast.error(ex.error?.message || 'Erro ao carregar dados do funcionário!');
@@ -68,16 +63,14 @@ export class EmployeeUpdateComponent implements OnInit {
   }
 
   update(): void {
-    if (!this.validation()) {
+    if (this.employeeForm.invalid) {
       return;
     }
 
     const updatedEmployee: Employee = {
-      ...this.employee,
-      name: this.name.value,
-      cpf: this.cpf.value,
-      email: this.email.value,
-      password: this.password.value
+      id: this.employeeId,
+      criationDate: this.criationDate,
+      ...this.employeeForm.getRawValue()
     };
 
     this.service.update(updatedEmployee)
@@ -94,14 +87,11 @@ export class EmployeeUpdateComponent implements OnInit {
   }
 
   addPerfil(profile: any): void {
-    if (this.employee.profile.includes(profile)) {
-      this.employee.profile = this.employee.profile.filter(p => p !== profile);
+    const currentProfiles = this.employeeForm.controls.profile.value;
+    if (currentProfiles.includes(profile)) {
+      this.employeeForm.controls.profile.setValue(currentProfiles.filter(p => p !== profile));
     } else {
-      this.employee.profile = [...this.employee.profile, profile];
+      this.employeeForm.controls.profile.setValue([...currentProfiles, profile]);
     }
-  }
-
-  validation(): boolean {
-    return this.name.valid && this.cpf.valid && this.email.valid && this.password.valid;
   }
 }

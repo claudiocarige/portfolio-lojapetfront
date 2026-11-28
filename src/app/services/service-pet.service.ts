@@ -1,14 +1,18 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { Observable, of, throwError } from 'rxjs';
 import { delay } from 'rxjs/operators';
 import { ServicePet } from '../models/moodelServicePet';
+import { Client } from '../models/modelClient';
+import { Employee } from '../models/modelEmployee';
 import { INITIAL_SERVICES_PET } from '../data/servicesData';
+import { STORAGE } from './storage.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ServicePetService {
 
+  private readonly storage = inject(STORAGE);
   private readonly STORAGE_KEY = 'lojaservicepet_services';
 
   constructor() {
@@ -16,26 +20,25 @@ export class ServicePetService {
   }
 
   private ensureInitialData(): void {
-    if (!localStorage.getItem(this.STORAGE_KEY)) {
-      localStorage.setItem(this.STORAGE_KEY, JSON.stringify(INITIAL_SERVICES_PET));
+    if (!this.storage.getItem(this.STORAGE_KEY)) {
+      this.storage.setJson(this.STORAGE_KEY, INITIAL_SERVICES_PET);
     }
   }
 
   private getStoredServices(): ServicePet[] {
-    const data = localStorage.getItem(this.STORAGE_KEY);
-    return data ? JSON.parse(data) : [...INITIAL_SERVICES_PET];
+    return this.storage.getJson<ServicePet[]>(this.STORAGE_KEY, [...INITIAL_SERVICES_PET]);
   }
 
   private saveServices(services: ServicePet[]): void {
-    localStorage.setItem(this.STORAGE_KEY, JSON.stringify(services));
+    this.storage.setJson(this.STORAGE_KEY, services);
   }
 
   private resolveNames(service: ServicePet): { nameClient: string; nameEmploye: string } {
     let nameClient = service.nameClient || '';
     if (service.client) {
       try {
-        const clients = JSON.parse(localStorage.getItem('lojaservicepet_clients') || '[]');
-        const foundClient = clients.find((c: any) => String(c.id) === String(service.client));
+        const clients = this.storage.getJson<Client[]>('lojaservicepet_clients', []);
+        const foundClient = clients.find(c => String(c.id) === String(service.client));
         if (foundClient) nameClient = foundClient.name;
       } catch {
         // fallback
@@ -45,8 +48,8 @@ export class ServicePetService {
     let nameEmploye = service.nameEmploye || '';
     if (service.employee) {
       try {
-        const employees = JSON.parse(localStorage.getItem('lojaservicepet_employees') || '[]');
-        const foundEmployee = employees.find((e: any) => String(e.id) === String(service.employee));
+        const employees = this.storage.getJson<Employee[]>('lojaservicepet_employees', []);
+        const foundEmployee = employees.find(e => String(e.id) === String(service.employee));
         if (foundEmployee) nameEmploye = foundEmployee.name;
       } catch {
         // fallback
@@ -60,7 +63,7 @@ export class ServicePetService {
     return of(this.getStoredServices()).pipe(delay(150));
   }
 
-  findById(id: any): Observable<ServicePet> {
+  findById(id: number | string): Observable<ServicePet> {
     const service = this.getStoredServices().find(s => String(s.id) === String(id));
     if (service) {
       return of({ ...service }).pipe(delay(150));
@@ -110,7 +113,7 @@ export class ServicePetService {
     return throwError(() => ({ error: { message: 'Serviço não encontrado para atualização!' } }));
   }
 
-  delete(id: any): Observable<ServicePet> {
+  delete(id: number | string): Observable<ServicePet> {
     const services = this.getStoredServices();
     const index = services.findIndex(s => String(s.id) === String(id));
     if (index !== -1) {

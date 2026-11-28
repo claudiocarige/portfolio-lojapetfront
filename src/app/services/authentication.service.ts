@@ -1,16 +1,18 @@
-import { HttpClient, HttpHeaders, HttpResponse } from '@angular/common/http';
-import { Injectable        } from '@angular/core';
+import { HttpHeaders, HttpResponse } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
 import { Observable, of, throwError } from 'rxjs';
 import { delay             } from 'rxjs/operators';
-import { API_URL           } from '../config/api.config';
 import { Credentials       } from '../models/credentials';
 import { MOCK_USERS        } from '../data/usersData';
 import { jwtDecode         } from 'jwt-decode';
+import { STORAGE           } from './storage.service';
  
 @Injectable({
   providedIn: 'root'
 })
 export class AuthenticationService {
+
+  private readonly storage = inject(STORAGE);
 
     //  authentication(cred: Credentials){
     // return this.http.post(`${API_URL.urlBase}/login`, cred, {
@@ -49,12 +51,11 @@ export class AuthenticationService {
     })).pipe(delay(300));
   }
   successLogin(authToken: string){
-    localStorage.setItem('token', authToken);
-
+    this.storage.setItem('token', authToken);
   }
 
   isAuthenticated(): boolean {
-    const token = localStorage.getItem('token');
+    const token = this.storage.getItem('token');
     if (!token) {
       return false;
     }
@@ -63,13 +64,13 @@ export class AuthenticationService {
       if (decoded && decoded.exp) {
         return decoded.exp * 1000 > Date.now();
       }
-      return true;
+      return false;
     } catch {
-      return true;
+      return false;
     }
   }
 
   logout(){
-    localStorage.clear();
+    this.storage.removeItem('token');
   }
 }

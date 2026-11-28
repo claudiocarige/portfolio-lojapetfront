@@ -1,4 +1,5 @@
 import { Component, OnInit, inject, DestroyRef } from '@angular/core';
+import { ApiError } from 'src/app/models/api-error';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { 
   FormBuilder, FormControl, 
@@ -64,7 +65,7 @@ export class ClientCreateComponent implements OnInit {
             this.toast.success('Cliente cadastrado com sucesso!');
             this.route.navigate(['/clients']);
           },
-          error: (ex) => {
+          error: (ex: ApiError) => {
             console.error(ex);
             const msg = ex.error?.message || 'Erro ao cadastrar cliente!';
             this.toast.error(msg);

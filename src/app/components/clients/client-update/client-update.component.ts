@@ -1,4 +1,5 @@
 import { Component, OnInit, inject, DestroyRef } from '@angular/core';
+import { ApiError } from 'src/app/models/api-error';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
@@ -42,12 +43,12 @@ export class ClientUpdateComponent implements OnInit {
   readonly password = new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.minLength(4)] });
 
   ngOnInit(): void {
-    this.client.id = this.activeRoute.snapshot.paramMap.get('id');
+    this.client.id = this.activeRoute.snapshot.paramMap.get('id') ?? '';
     this.findById();
   }
 
   findById(): void {
-    this.service.findById(this.client.id)
+    this.service.findById(this.client.id ?? '')
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (resposta) => {
@@ -60,7 +61,7 @@ export class ClientUpdateComponent implements OnInit {
           this.email.setValue(this.client.email || '');
           this.password.setValue(this.client.password || '');
         },
-        error: (ex) => {
+        error: (ex: ApiError) => {
           console.error('Erro ao buscar cliente:', ex);
           this.toast.error('Erro ao carregar dados do cliente!');
         }
@@ -86,7 +87,7 @@ export class ClientUpdateComponent implements OnInit {
           this.toast.success('Cliente atualizado com sucesso!');
           this.route.navigate(['/clients']);
         },
-        error: (ex) => {
+        error: (ex: ApiError) => {
           console.error('Erro ao atualizar cliente:', ex);
           const msg = ex.error?.message || 'Erro ao atualizar cliente!';
           this.toast.error(msg);

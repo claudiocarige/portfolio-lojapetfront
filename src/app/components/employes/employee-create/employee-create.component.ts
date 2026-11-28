@@ -1,4 +1,5 @@
 import { Component, inject, DestroyRef } from '@angular/core';
+import { ApiError } from 'src/app/models/api-error';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterModule } from '@angular/router';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -58,7 +59,7 @@ export class EmployeeCreateComponent {
         this.toast.success('Funcionário cadastrado com sucesso!');
         this.route.navigate(['/employees']);
       },
-      error: (ex) => {
+      error: (ex: ApiError) => {
         console.error('Erro ao cadastrar funcionário:', ex);
         const msg = ex.error?.message || 'Erro ao cadastrar funcionário!';
         this.toast.error(msg);

@@ -1,4 +1,5 @@
 import { Component, OnInit, viewChild, inject, DestroyRef } from '@angular/core';
+import { ApiError } from 'src/app/models/api-error';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
@@ -38,7 +39,7 @@ export class ClientListComponent implements OnInit {
           this.dataSource = new MatTableDataSource<Client>(this.ELEMENT_DATA);
           this.dataSource.paginator = this.paginator() ?? null;
         },
-        error: (ex) => {
+        error: (ex: ApiError) => {
           console.error('Erro ao listar clientes:', ex);
         }
       });

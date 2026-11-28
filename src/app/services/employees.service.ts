@@ -1,14 +1,16 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { Observable, of, throwError } from 'rxjs';
 import { delay } from 'rxjs/operators';
 import { Employee } from '../models/modelEmployee';
 import { INITIAL_EMPLOYEES } from '../data/employeesData';
+import { STORAGE } from './storage.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class EmployeesService {
 
+  private readonly storage = inject(STORAGE);
   private readonly STORAGE_KEY = 'lojaservicepet_employees';
 
   constructor() {
@@ -16,25 +18,24 @@ export class EmployeesService {
   }
 
   private ensureInitialData(): void {
-    if (!localStorage.getItem(this.STORAGE_KEY)) {
-      localStorage.setItem(this.STORAGE_KEY, JSON.stringify(INITIAL_EMPLOYEES));
+    if (!this.storage.getItem(this.STORAGE_KEY)) {
+      this.storage.setJson(this.STORAGE_KEY, INITIAL_EMPLOYEES);
     }
   }
 
   private getStoredEmployees(): Employee[] {
-    const data = localStorage.getItem(this.STORAGE_KEY);
-    return data ? JSON.parse(data) : [...INITIAL_EMPLOYEES];
+    return this.storage.getJson<Employee[]>(this.STORAGE_KEY, [...INITIAL_EMPLOYEES]);
   }
 
   private saveEmployees(employees: Employee[]): void {
-    localStorage.setItem(this.STORAGE_KEY, JSON.stringify(employees));
+    this.storage.setJson(this.STORAGE_KEY, employees);
   }
 
   findAll(): Observable<Employee[]> {
     return of(this.getStoredEmployees()).pipe(delay(150));
   }
 
-  findById(id: any): Observable<Employee> {
+  findById(id: number | string): Observable<Employee> {
     const employee = this.getStoredEmployees().find(e => String(e.id) === String(id));
     if (employee) {
       return of({ ...employee }).pipe(delay(150));
@@ -66,7 +67,7 @@ export class EmployeesService {
     return throwError(() => ({ error: { message: 'Funcionário não encontrado para atualização!' } }));
   }
 
-  delete(id: any): Observable<Employee> {
+  delete(id: number | string): Observable<Employee> {
     const employees = this.getStoredEmployees();
     const index = employees.findIndex(e => String(e.id) === String(id));
     if (index !== -1) {

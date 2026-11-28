@@ -1,4 +1,5 @@
 import { Component, OnInit, inject, DestroyRef } from '@angular/core';
+import { ApiError } from 'src/app/models/api-error';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
@@ -36,21 +37,21 @@ export class ClientDeleteComponent implements OnInit {
     criationDate: ''
   }
 
-  check: string;
+  check = '';
   ngOnInit(): void {
-    this.client.id = this.activeRoute.snapshot.paramMap.get('id');
+    this.client.id = this.activeRoute.snapshot.paramMap.get('id') ?? '';
     this.findById();
   }
 
   findById() {
-    this.service.findById(this.client.id)
+    this.service.findById(this.client.id ?? '')
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (resposta) => {
           resposta.profile = [];
           this.client = resposta;
         },
-        error: (ex) => {
+        error: (ex: ApiError) => {
           console.error('Erro ao buscar cliente:', ex);
           this.toast.error('Erro ao carregar dados do cliente!');
         }
@@ -58,13 +59,13 @@ export class ClientDeleteComponent implements OnInit {
   }
 
   delete(): void {
-    this.service.delete(this.client.id)
+    this.service.delete(this.client.id ?? '')
       .subscribe({
         next: () => {
           this.toast.success('Cliente excluído com sucesso!');
           this.route.navigate(['/clients']);
         },
-        error: (ex) => {
+        error: (ex: ApiError) => {
           console.error('Erro ao deletar cliente:', ex);
           const msg = ex.error?.message || 'Erro ao deletar cliente!';
           this.toast.error(msg);

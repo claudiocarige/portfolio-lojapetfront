@@ -19,6 +19,6 @@ export class PortfolioHomeComponent {
   disabled  = false;
   unbounded = false;
 
-  radius: number;
-  color:  string;
+  radius = 0;
+  color = '';
 }

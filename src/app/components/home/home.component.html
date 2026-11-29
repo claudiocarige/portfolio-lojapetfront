@@ -1,17 +1,57 @@
-<mat-card class="card">
-    <h2>Serviços para Pet</h2>
-    <img mat-card-image src="../../../assets/img/logoPetStar.svg" alt="Imagem da logo marca remete a uma pata de Pet">
-    <mat-card-content class="card-subtitulo">
-        <p>
-            Olá! Seja bem vinda(o) ao sistema de serviços da <span><b class="star">Pet</b> Star</span>, <b>"o meu
-                Projeto".</b> Este sistema
-            foi criado com intuito de
-            facilitar a visualização das minhas informações profissionais e de formação e além
-            disso, buscar exercitar as habilidades adquiridas para o melhoramento profissional.
+<div class="home">
+    <section class="hero" aria-labelledby="home-name">
+        <p class="eyebrow">Software Engineer</p>
+        <h1 id="home-name">Cláudio <span>Carigé.</span></h1>
+        <p class="hero-role">Java & Spring · APIs & microsserviços</p>
+        <p class="hero-description">
+            Construção e evolução de sistemas distribuídos em ambientes de alta criticidade.
+            Experiência em projetos de tecnologia nos bancos Bradesco e Santander.
         </p>
-        <p>Fique a vontade para testar o sistema e deixar sua sugestão e o seu feedback. <span class="whatsapp">
-                <a href="https://web.whatsapp.com/send?phone=71991125697" target="_blank">
-                    <i class="fa-brands fa-whatsapp"></i></a>
-            </span></p>
-    </mat-card-content>
-</mat-card>
+        <div class="hero-actions">
+            <a class="button button-primary" href="https://web.whatsapp.com/send?phone=71991125697">
+                Vamos conversar <mat-icon aria-hidden="true">arrow_forward</mat-icon>
+            </a>
+            <a class="social-link" href="https://github.com/claudiocarige" target="_blank" rel="noopener noreferrer">
+                GitHub <mat-icon aria-hidden="true">north_east</mat-icon>
+                <span class="sr-only"> (abre em nova aba)</span>
+            </a>
+            <a class="social-link" href="https://www.linkedin.com/in/claudiocarige" target="_blank" rel="noopener noreferrer">
+                LinkedIn <mat-icon aria-hidden="true">north_east</mat-icon>
+                <span class="sr-only"> (abre em nova aba)</span>
+            </a>
+        </div>
+    </section>
+
+    <section class="project" aria-labelledby="project-title">
+        <div class="project-summary">
+            <p class="eyebrow">Projeto em destaque</p>
+            <h2 id="project-title">Pet Star</h2>
+            <p>Uma aplicação para organizar clientes, funcionários e serviços de um pet shop.</p>
+            <ul class="technologies" aria-label="Tecnologias do projeto">
+                <li>Angular 21</li>
+                <li>TypeScript</li>
+                <li>Angular Material</li>
+            </ul>
+            <a class="button button-project" routerLink="/services">
+                Explorar o sistema <mat-icon aria-hidden="true">arrow_forward</mat-icon>
+            </a>
+        </div>
+        <div class="project-details">
+            <div>
+                <h3>O que você pode explorar</h3>
+                <p>Fluxos de cadastro, consulta, edição e exclusão, conectando clientes e funcionários aos serviços.</p>
+            </div>
+            <div>
+                <h3>Uma decisão de arquitetura</h3>
+                <p>As páginas são carregadas sob demanda com rotas lazy. Isso distribui o código por funcionalidade e permite carregar cada tela durante a navegação.</p>
+            </div>
+            <p class="project-note">Projeto demonstrativo com dados locais para experimentar os fluxos.</p>
+        </div>
+    </section>
+    <nav class="profile-links" aria-label="Informações profissionais">
+        <a routerLink="/portfolio/sobremim"><mat-icon aria-hidden="true">person</mat-icon>Sobre mim</a>
+        <a routerLink="/portfolio/habilidades"><mat-icon aria-hidden="true">psychology</mat-icon>Habilidades</a>
+        <a routerLink="/portfolio/experiencias"><mat-icon aria-hidden="true">work</mat-icon>Experiências</a>
+        <a routerLink="/portfolio/formacao"><mat-icon aria-hidden="true">school</mat-icon>Formação</a>
+    </nav>
+</div>

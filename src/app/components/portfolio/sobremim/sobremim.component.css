@@ -36,14 +36,14 @@ a {
 
 a:hover {
     background: white;
-    color: blue;
+    color: var(--app-primary);
 }
 
 h3 {
     font-weight: bold;
     font-size: 1.8em;
     text-transform: uppercase;
-    color: rgb(0, 142, 207);
+    color: var(--app-primary);
     text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.45);
     margin-top: 0em;
 }
@@ -51,7 +51,7 @@ h3 {
 p {
     height: auto;
     color: white;
-    background: rgba(92, 133, 255, 0.47);
+    background: var(--app-primary);
     padding: 1em 1em 1em 2em;
     margin-top: 1em;
     text-align: left;
@@ -62,7 +62,7 @@ p {
 
 .title-sobremim {
     text-align: center;
-    color: rgb(0, 142, 207);
+    color: var(--app-primary);
     text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.45);
     font-size: 2em;
     font-weight: bold;
@@ -88,7 +88,7 @@ p {
     height: auto;
     margin-bottom: 1em;
     color: white;
-    background: rgba(46, 85, 215, 0.47);
+    background: var(--app-primary);
     padding: 1em 1em 1em 2em;
     text-align: left;
     border-radius: .5em;
@@ -98,7 +98,7 @@ p {
     font-weight: bold;
     font-size: 1.8em;
     text-transform: uppercase;
-    color: rgb(0, 142, 207);
+    color: var(--app-primary);
     text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.45);
 }
 

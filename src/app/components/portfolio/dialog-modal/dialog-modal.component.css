@@ -38,7 +38,7 @@ h4 {
     padding-bottom: 1rem;
     padding-top: 1rem;
     border-radius: .6em;
-    background: rgba(207, 222, 243, 0.7);
+    background: var(--app-surface-tint);
     color: black;
 }
 
@@ -48,7 +48,7 @@ h4 {
     padding-bottom: 6rem;
     padding-top: 10px;
     border-radius: .6em;
-    background: rgba(207, 222, 243, 0.7);
+    background: var(--app-surface-tint);
     color: black;
 }
 

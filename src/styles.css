@@ -1,4 +1,18 @@
+:root {
+  --app-primary: #142f47;
+  --app-primary-hover: #29485e;
+  --app-accent: #087ba5;
+  --app-accent-light: #8dd8ed;
+  --app-background: #f5f8fa;
+  --app-surface-tint: #c2edf4;
+  --app-text: #172c46;
+  --app-text-muted: #526277;
+}
 
+body {
+  background-color: var(--app-background);
+  color: var(--app-text);
+}
 html,
 body {
   height: 100%;
@@ -9,6 +23,94 @@ body {
   font-family: Roboto, "Helvetica Neue", sans-serif;
 }
 
+.update {
+  color: var(--app-primary);
+  font-size: 1.4em;
+}
+
+.delete {
+  color: red;
+  font-size: 1.3em;
+}
+
+/* Toast Notifications (MatSnackBar) */
+.toast-success .mdc-snackbar__surface {
+  background-color: #2e7d32 !important;
+  color: #fff !important;
+}
+.toast-success .mat-mdc-snack-bar-label,
+.toast-success .mat-mdc-button {
+  color: #fff !important;
+}
+
+.toast-error .mdc-snackbar__surface {
+  background-color: #c62828 !important;
+  color: #fff !important;
+}
+.toast-error .mat-mdc-snack-bar-label,
+.toast-error .mat-mdc-button {
+  color: #fff !important;
+}
+
+.toast-info .mdc-snackbar__surface {
+  background-color: var(--app-primary) !important;
+  color: #fff !important;
+}
+.toast-info .mat-mdc-snack-bar-label,
+.toast-info .mat-mdc-button {
+  color: #fff !important;
+}
+/* Primary colors shared with Angular Material. */
+:root, .mat-primary {
+  --mat-badge-background-color: var(--app-primary);
+  --mat-button-filled-container-color: var(--app-primary);
+  --mat-button-outlined-label-text-color: var(--app-primary);
+  --mat-button-outlined-ripple-color: color-mix(in srgb, var(--app-primary) 12%, transparent);
+  --mat-button-outlined-state-layer-color: var(--app-primary);
+  --mat-button-protected-container-color: var(--app-primary);
+  --mat-button-text-label-text-color: var(--app-primary);
+  --mat-button-text-ripple-color: color-mix(in srgb, var(--app-primary) 12%, transparent);
+  --mat-button-text-state-layer-color: var(--app-primary);
+  --mat-button-tonal-container-color: var(--app-primary);
+  --mat-checkbox-selected-focus-icon-color: var(--app-primary);
+  --mat-checkbox-selected-focus-state-layer-color: var(--app-primary);
+  --mat-checkbox-selected-hover-icon-color: var(--app-primary);
+  --mat-checkbox-selected-hover-state-layer-color: var(--app-primary);
+  --mat-checkbox-selected-icon-color: var(--app-primary);
+  --mat-checkbox-selected-pressed-icon-color: var(--app-primary);
+  --mat-checkbox-selected-pressed-state-layer-color: var(--app-primary);
+  --mat-datepicker-calendar-date-focus-state-background-color: color-mix(in srgb, var(--app-primary) 12%, transparent);
+  --mat-datepicker-calendar-date-hover-state-background-color: color-mix(in srgb, var(--app-primary) 4%, transparent);
+  --mat-datepicker-calendar-date-in-range-state-background-color: color-mix(in srgb, var(--app-primary) 20%, transparent);
+  --mat-datepicker-calendar-date-selected-disabled-state-background-color: color-mix(in srgb, var(--app-primary) 38%, transparent);
+  --mat-datepicker-calendar-date-selected-state-background-color: var(--app-primary);
+  --mat-datepicker-toggle-active-state-icon-color: var(--app-primary);
+  --mat-fab-container-color: var(--app-primary);
+  --mat-fab-ripple-color: color-mix(in srgb, var(--app-primary) 12%, transparent);
+  --mat-fab-small-container-color: var(--app-primary);
+  --mat-form-field-filled-caret-color: var(--app-primary);
+  --mat-form-field-filled-focus-active-indicator-color: var(--app-primary);
+  --mat-form-field-filled-focus-label-text-color: color-mix(in srgb, var(--app-primary) 87%, transparent);
+  --mat-form-field-focus-select-arrow-color: color-mix(in srgb, var(--app-primary) 87%, transparent);
+  --mat-form-field-outlined-caret-color: var(--app-primary);
+  --mat-form-field-outlined-focus-label-text-color: color-mix(in srgb, var(--app-primary) 87%, transparent);
+  --mat-form-field-outlined-focus-outline-color: var(--app-primary);
+  --mat-icon-button-icon-color: var(--app-primary);
+  --mat-icon-button-ripple-color: color-mix(in srgb, var(--app-primary) 12%, transparent);
+  --mat-icon-button-state-layer-color: var(--app-primary);
+  --mat-icon-color: var(--app-primary);
+  --mat-option-selected-state-label-text-color: var(--app-primary);
+  --mat-progress-spinner-active-indicator-color: var(--app-primary);
+  --mat-pseudo-checkbox-full-selected-icon-color: var(--app-primary);
+  --mat-pseudo-checkbox-minimal-selected-checkmark-color: var(--app-primary);
+  --mat-radio-checked-ripple-color: var(--app-primary);
+  --mat-radio-selected-focus-icon-color: var(--app-primary);
+  --mat-radio-selected-hover-icon-color: var(--app-primary);
+  --mat-radio-selected-icon-color: var(--app-primary);
+  --mat-radio-selected-pressed-icon-color: var(--app-primary);
+  --mat-select-focused-arrow-color: var(--app-primary);
+}
+
 .dialog-responsivo {
   width: 33%;
   height: 80%;
@@ -16,16 +118,6 @@ body {
 .dialog-responsivo-habil {
   width: 25%;
   height: 65%;
-}
-
-.update {
-  color: rgb(0, 142, 207);
-  font-size: 1.4em;
-}
-
-.delete {
-  color: red;
-  font-size: 1.3em;
 }
 
 @media only screen and (max-width: 1140px) {
@@ -66,32 +158,4 @@ body {
     width: 80%;
     height: 80%;
   }
-}
-
-/* Toast Notifications (MatSnackBar) */
-.toast-success .mdc-snackbar__surface {
-  background-color: #2e7d32 !important;
-  color: #fff !important;
-}
-.toast-success .mat-mdc-snack-bar-label,
-.toast-success .mat-mdc-button {
-  color: #fff !important;
-}
-
-.toast-error .mdc-snackbar__surface {
-  background-color: #c62828 !important;
-  color: #fff !important;
-}
-.toast-error .mat-mdc-snack-bar-label,
-.toast-error .mat-mdc-button {
-  color: #fff !important;
-}
-
-.toast-info .mdc-snackbar__surface {
-  background-color: #0277bd !important;
-  color: #fff !important;
-}
-.toast-info .mat-mdc-snack-bar-label,
-.toast-info .mat-mdc-button {
-  color: #fff !important;
 }

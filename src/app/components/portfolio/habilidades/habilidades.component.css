@@ -13,7 +13,7 @@
 
 .title-cursos {
     text-align: center;
-    color: rgb(0, 142, 207);
+    color: var(--app-primary);
     text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.45);
     font-size: 1.8em;
     font-weight: bold;
@@ -55,7 +55,7 @@ a {
 
 .habilidade-btn:hover {
     background: white;
-    color: blue;
+    color: var(--app-primary);
 }
 
 @media (max-width: 778px) {

@@ -24,16 +24,15 @@ export const routes: Routes = [
           import('./components/home/home.component').then(m => m.HomeComponent)
       },
 
-      // Rotas para Portfólio
-      {
-        path: 'portfolio',
-        loadComponent: () =>
-          import('./components/portfolio/portfolio-home/portfolio-home.component').then(m => m.PortfolioHomeComponent)
-      },
       {
         path: 'portfolio/sobremim',
         loadComponent: () =>
           import('./components/portfolio/sobremim/sobremim.component').then(m => m.SobremimComponent)
+      },
+      {
+        path: 'portfolio/habilidades',
+        loadComponent: () =>
+          import('./components/portfolio/habilidades/habilidades.component').then(m => m.HabilidadesComponent)
       },
       {
         path: 'portfolio/experiencias',
@@ -44,11 +43,6 @@ export const routes: Routes = [
         path: 'portfolio/formacao',
         loadComponent: () =>
           import('./components/portfolio/formacao/formacao.component').then(m => m.FormacaoComponent)
-      },
-      {
-        path: 'portfolio/habilidades',
-        loadComponent: () =>
-          import('./components/portfolio/habilidades/habilidades.component').then(m => m.HabilidadesComponent)
       },
 
       // Rotas para Employees

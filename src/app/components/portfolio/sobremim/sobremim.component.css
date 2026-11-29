@@ -1,198 +1,188 @@
-.container-body {
-    min-width: 200px;
+:host {
+    display: block;
+    color: var(--app-text);
 }
-
-.container {
-    width: 90%;
+.about {
+    width: min(1040px, calc(100% - 48px));
     margin: 0 auto;
-    padding-bottom: 1em;
-    background: rgb(242, 187, 52);
-    background: linear-gradient(41deg, rgba(242, 187, 52, 1) 0%, rgba(255, 229, 67, 1) 49%, rgba(251, 246, 102, 1) 49%);
-    border-radius: .6em;
+    padding: 24px 0 64px;
 }
-
-.container-1 {
-    display: flex;
-    justify-content: space-between;
-}
-
-a {
-    margin-top: 1em;
+.back-link, .text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--app-accent);
+    font-weight: 600;
     text-decoration: none;
-    text-align: center;
-    padding: .5em 1em;
-    color: white;
-    font-size: 1.1em;
-    position: absolute;
-    right: 7em;
-    top: 8em;
-    border-radius: .5em;
-    font-weight: 500;
-    background: rgb(154, 153, 153);
-    box-shadow: 0px 0px 5px 2px rgba(0, 0, 0, 0.55);
-    -webkit-box-shadow: 0px 0px 5px 2px rgba(0, 0, 0, 0.55);
-    -moz-box-shadow: 0px 0px 5px 2px rgba(0, 0, 0, 0.55);
 }
-
+.back-link {
+    margin-bottom: 20px;
+}
 a:hover {
-    background: white;
-    color: var(--app-primary);
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
-
+a:focus-visible {
+    outline: 3px solid var(--app-accent);
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+.intro {
+    padding: clamp(24px, 5vw, 48px);
+    border-radius: 16px;
+    background: var(--app-primary);
+    color: #fff;
+}
+.eyebrow {
+    margin: 0 0 16px;
+    color: var(--app-accent-light);
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+h1 {
+    margin: 0 0 16px;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -.04em;
+}
+.role {
+    margin: 0 0 20px;
+    color: var(--app-accent-light);
+    font-size: 1.1rem;
+}
+.intro-text {
+    max-width: 760px;
+    margin: 0;
+    color: #e0eaf1;
+    font-size: 1.1rem;
+}
+p, dd {
+    line-height: 1.8;
+}
+h2 {
+    margin: 0 0 20px;
+    color: var(--app-primary);
+    font-size: clamp(1.3rem, 3vw, 1.65rem);
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -.02em;
+}
 h3 {
-    font-weight: bold;
-    font-size: 1.8em;
-    text-transform: uppercase;
+    margin: 0 0 12px;
     color: var(--app-primary);
-    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.45);
-    margin-top: 0em;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.5;
 }
-
-p {
-    height: auto;
-    color: white;
-    background: var(--app-primary);
-    padding: 1em 1em 1em 2em;
-    margin-top: 1em;
-    text-align: left;
-    border-radius: .5em;
-    font-size: 1.3em;
-    line-height: 1.3em;
+.overview {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 40px;
+    margin-top: 48px;
 }
-
-.title-sobremim {
-    text-align: center;
+.overview p, .working p, .journey p {
+    color: var(--app-text-muted);
+    margin: 0 0 16px;
+}
+.expertise {
+    padding: 28px;
+    border: 1px solid #d8e3ea;
+    border-radius: 12px;
+    background: #fff;
+}
+.expertise h2 {
+    font-size: 1.2rem;
+}
+dl, dd {
+    margin: 0;
+}
+dl > div + div {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #e1e8ee;
+}
+dt {
+    margin-bottom: 6px;
     color: var(--app-primary);
-    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.45);
-    font-size: 2em;
-    font-weight: bold;
-    margin-bottom: 1em;
+    font-weight: 600;
 }
-
-.div-1,
-.div-2 {
-    width: 30%;
-    margin: auto;
-    border-radius: .6875em;
-    text-align: center;
+dd {
+    color: var(--app-text-muted);
+    font-size: .9rem;
 }
-
-.div-3 {
-    width: 80%;
-    margin: auto;
-    border-radius: .6875em;
-    text-align: center;
+.contributions, .working {
+    margin-top: 48px;
 }
-
-.div-3 p {
-    height: auto;
-    margin-bottom: 1em;
-    color: white;
-    background: var(--app-primary);
-    padding: 1em 1em 1em 2em;
-    text-align: left;
-    border-radius: .5em;
+.contribution-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
 }
-
-.div-3-1 h3 {
-    font-weight: bold;
-    font-size: 1.8em;
-    text-transform: uppercase;
+.contribution {
+    padding: 28px;
+    border-left: 3px solid var(--app-accent);
+    border-radius: 0 12px 12px 0;
+    background: #fff;
+}
+.contribution p {
+    color: var(--app-text-muted);
+    margin: 0;
+}
+strong {
     color: var(--app-primary);
-    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.45);
+    font-weight: 700;
 }
-
-.container-sol {
-    height: 100%;
+.working-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
 }
-
-
-.container-sol {
-    position: relative;
-    z-index: 0;
-    overflow: hidden;
-    padding: 8rem 0;
-    width: 18%;
+.journey {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: 32px;
+    margin-top: 32px;
+    padding-top: 32px;
+    border-top: 1px solid #d8e3ea;
 }
-
-.sol {
-    position: relative;
-    margin: 0 auto;
-    width: 70px;
-    height: 70px;
-    border-radius: 9999px;
-    background-color: HSL(45, 100%, 50%);
+.journey > div {
+    max-width: 760px;
 }
-
-.ondas-sol {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    border-radius: 9999px;
-    background-color: HSL(45, 100%, 50%);
-    opacity: 0;
-    z-index: -1;
-    pointer-events: none;
+.journey > a {
+    flex-shrink: 0;
 }
-
-/*
-    Animação!
-    NOTA: Animação do Sol.
-  */
-.ondas-sol {
-    animation: pisca 2s linear infinite;
+@media (max-width: 800px) {
+    .overview {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+    .working-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    .journey {
+        flex-direction: column;
+        gap: 0;
+    }
 }
-
-
-@media (max-width: 730px) {
-    .container-1 {
-        display: block;
-        text-align: center;
+@media (max-width: 600px) {
+    .about {
+        width: calc(100% - 32px);
+        padding-top: 16px;
     }
-
-    .title-sobremim {
-        padding-top: 2rem;
+    .overview, .contributions, .working {
+        margin-top: 32px;
     }
-
-    a {
-        position: absolute;
-        top: 7rem;
-        left: 35%;
-        right: 35%;
-        margin: auto;
+    .contribution-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
     }
-
-    .container-body {
-        display: block
-    }
-
-    .div-1,
-    .div-2 {
-        width: 70%;
-    }
-
-    .container-sol {
-        width: 100%;
-        text-align: center;
-    }
-
-    @media (max-width: 400px) {
-
-        h3,
-        .title-sobremim {
-            font-size: 1.4em;
-            margin-top: 2rem;
-        }
-
-        p {
-            font-size: 1em;
-        }
-        a{
-            min-width: 3rem;
-            top: 10rem;
-        }
-      
+    .expertise, .contribution {
+        padding: 24px;
     }
 }

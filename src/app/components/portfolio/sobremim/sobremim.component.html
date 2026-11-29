@@ -1,46 +1,131 @@
-<div class="container-body">
-    <h2 class="title-sobremim">Um pouco sobre Cláudio Carigé</h2>
-    <a routerLink="/home"> voltar </a>
-    <div class="container">
-        <div class="container-1">
-            <div class="div-1">
-                <div class="div-1-1">
-                    <h3>Sou eu!</h3>
+<article class="about" aria-labelledby="about-title">
+    <a class="back-link" routerLink="/home">← Voltar à Home</a>
+
+    <header class="intro">
+        <p class="eyebrow">Sobre mim</p>
+        <h1 id="about-title">Cláudio Carigé</h1>
+        <p class="role">Engenheiro de Software · Java, Spring Boot e Angular</p>
+        <p class="intro-text">
+            Desenvolvo APIs, microsserviços e integrações para sistemas distribuídos.
+            Minha experiência inclui projetos de alta criticidade no setor financeiro,
+            com foco em qualidade, segurança, performance e manutenibilidade.
+        </p>
+    </header>
+
+    <div class="overview">
+        <section aria-labelledby="experience-title">
+            <h2 id="experience-title">Engenharia aplicada a desafios reais</h2>
+            <p>
+                Em projetos do Bradesco e do Santander, contribuí para a evolução de
+                aplicações e a integração com sistemas legados. Essa atuação envolve
+                analisar problemas, avaliar soluções arquiteturais e transformar
+                requisitos de negócio em entregas técnicas.
+            </p>
+            <p>
+                No Bradesco, atuei na evolução de um Gateway de Pagamentos com Java 21,
+                Spring Boot e Spring Cloud, implementando mensageria assíncrona com Kafka
+                e rastreabilidade com logs estruturados. Também desenvolvi funcionalidades
+                em Angular e participei da migração da versão 17 para a 21.
+            </p>
+            <p>
+                No Santander, trabalhei com APIs e microsserviços em Arquitetura Hexagonal,
+                integração com Mainframe e otimização dos fluxos de comunicação entre sistemas.
+            </p>
+            <a class="text-link" routerLink="/portfolio/experiencias">Conhecer minhas experiências →</a>
+        </section>
+
+        <aside class="expertise" aria-labelledby="expertise-title">
+            <h2 id="expertise-title">Principais competências</h2>
+            <dl>
+                <div>
+                    <dt>Backend e integrações</dt>
+                    <dd>Java 17/21, Spring Boot, Spring Cloud, APIs REST, Kafka e RabbitMQ.</dd>
                 </div>
+                <div>
+                    <dt>Arquitetura e qualidade</dt>
+                    <dd>Arquitetura Hexagonal, SOLID, Clean Code, OWASP, JUnit 5 e Mockito.</dd>
+                </div>
+                <div>
+                    <dt>Entrega e operação</dt>
+                    <dd>Docker, Kubernetes, AWS, CI/CD, GitHub Actions e ArgoCD.</dd>
+                </div>
+                <div>
+                    <dt>Frontend</dt>
+                    <dd>Angular e TypeScript na construção e evolução de aplicações web.</dd>
+                </div>
+            </dl>
+        </aside>
+    </div>
+
+    <section class="contributions" aria-labelledby="contributions-title">
+        <h2 id="contributions-title">Contribuições em projetos</h2>
+        <div class="contribution-grid">
+            <div class="contribution">
+                <h3>Integrações mais rápidas</h3>
                 <p>
-                Engenheiro de Software com experiência em desenvolvimento Java e Spring, 
-                atuando na construção e evolução de APIs, microsserviços e sistemas distribuídos
-                 em ambientes de alta criticidade. Experiência recente em projetos de tecnologia
-                  nos Bancos Bradesco e Santander, utilizando Java 17/21, Spring Boot, 
-                  Spring Cloud, Arquitetura Hexagonal, APIs REST, mensageria, testes automatizados, 
-                  CI/CD, Kubernetes e cloud
+                    No Santander, participei da análise e otimização de integrações com
+                    Mainframe, incluindo a paralelização de chamadas, com redução de
+                    até <strong>40% no tempo de resposta</strong>.
                 </p>
             </div>
-            <div class="container-sol">
-                <div class="sol">
-                    <div class="ondas-sol"></div>
-                </div>
-            </div>
-            <div class="div-2">
-                <div class="div-2-1">
-                    <h3>Respeito ao aprendizado!</h3>
-                    <p>
-                        Sou formado em Sistemas de Informação pela Universidade Salvador - UNIFACS.
-                        Experiência em integração entre sistemas, modernização de aplicações, integração 
-                        com sistemas legados e práticas de engenharia de software como Clean Code, 
-                        Design Patterns, segurança baseada em OWASP e observabilidade.      
-                    </p>
-                </div>
+            <div class="contribution">
+                <h3>Refinamento técnico</h3>
+                <p>
+                    No Bradesco, conduzi e apoiei refinamentos técnicos junto ao Tech Lead,
+                    contribuindo para a <strong>decomposição de demandas e definição de
+                    abordagens de implementação</strong>, além de apoiar desenvolvedores
+                    na resolução de impedimentos técnicos.
+                </p>
             </div>
         </div>
-        <div class="div-3">
-            <div class="div-3-1">
-                <h3>Quero mais, muito mais. O sol sempre brilhará no dia seguinte!</h3>
+    </section>
+
+    <section class="working" aria-labelledby="working-title">
+        <h2 id="working-title">Como trabalho</h2>
+        <div class="working-grid">
+            <div>
+                <h3>Colaboração técnica</h3>
+                <p>
+                    Participo de refinamentos, decomposição de demandas e definição de
+                    soluções junto ao Tech Lead e ao time. Apoio a resolução de impedimentos
+                    e compartilho conhecimento para contribuir com as entregas.
+                </p>
             </div>
+            <div>
+                <h3>Decisões com contexto</h3>
+                <p>
+                    Considero requisitos de negócio, integrações existentes e necessidades
+                    de operação. Trabalho com documentação de APIs, testes automatizados
+                    e observabilidade para apoiar a evolução das aplicações.
+                </p>
+            </div>
+            <div>
+                <h3>IA no desenvolvimento</h3>
+                <p>
+                    Utilizo GitHub Copilot CLI, Spec-Driven Development e GitHub Spec-Kit
+                    para apoiar implementação, refatoração, testes e documentação técnica,
+                    com revisão e validação das soluções.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="journey" aria-labelledby="journey-title">
+        <div>
+            <h2 id="journey-title">Uma trajetória de evolução contínua</h2>
             <p>
-                Além disso, tenho Vivência com desenvolvimento assistido por IA utilizando GitHub Copilot CLI, 
-                Spec-Driven Development e Spec-Kit para apoio à implementação, refatoração, testes e documentação.
+                Antes de atuar em desenvolvimento de software, construí experiência em
+                coordenação de projetos, gestão de negócio e processos de importação.
+                Essa trajetória fortaleceu minha organização, capacidade de análise,
+                colaboração e responsabilidade pelas entregas.
+            </p>
+            <p>
+                Sou bacharel em Sistemas de Informação pela Universidade Salvador
+                (UNIFACS), com formação concluída em dezembro de 2025. Sigo
+                aprimorando minhas práticas de engenharia e aprendendo com os desafios
+                de cada projeto.
             </p>
         </div>
-    </div>
-</div>
+        <a class="text-link" routerLink="/portfolio/formacao">Ver formação →</a>
+    </section>
+</article>

@@ -30,11 +30,6 @@ export const routes: Routes = [
           import('./components/portfolio/sobremim/sobremim.component').then(m => m.SobremimComponent)
       },
       {
-        path: 'portfolio/habilidades',
-        loadComponent: () =>
-          import('./components/portfolio/habilidades/habilidades.component').then(m => m.HabilidadesComponent)
-      },
-      {
         path: 'portfolio/experiencias',
         loadComponent: () =>
           import('./components/portfolio/experiencias/experiencias.component').then(m => m.ExperienciasComponent)

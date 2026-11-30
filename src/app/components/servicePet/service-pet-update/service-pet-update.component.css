@@ -10,7 +10,7 @@
 
 .title-create {
     text-align: center;
-    color: blue;
+    color: var(--app-primary);
     font-size: 1.8em;
     font-weight: bold;
     margin-bottom: 1em;
@@ -65,14 +65,14 @@ img {
     box-shadow: 0px 0px 6px 1px rgba(0, 0, 0, 0.35);
     -webkit-box-shadow: 0px 0px 6px 1px rgba(0, 0, 0, 0.35);
     -moz-box-shadow: 0px 0px 6px 1px rgba(0, 0, 0, 0.35);
-    border: .5px solid blue;
+    border: .5px solid var(--app-primary);
     transition: all .3s;
 }
 
 
 .button-event button:hover {
-    background: rgb(152, 152, 244);
-    color: blue;
+    background: var(--app-surface-tint);
+    color: var(--app-primary);
 }
 
 .serv-footer {

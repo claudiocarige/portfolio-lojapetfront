@@ -5,6 +5,7 @@ import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
 import { RouterModule } from '@angular/router';
 import { Client } from '@app/models/modelClient';
 import { ClientsService } from '@app/services/clients.service';
@@ -12,7 +13,7 @@ import { ToastService } from '@app/services/toast.service';
 
 @Component({
   selector: 'app-client-list',
-  imports: [MatTableModule, MatPaginatorModule, MatFormFieldModule, MatInputModule, RouterModule],
+  imports: [MatTableModule, MatPaginatorModule, MatFormFieldModule, MatInputModule, MatButtonModule, RouterModule],
   templateUrl: './client-list.component.html',
   styleUrl: './client-list.component.css'
 })

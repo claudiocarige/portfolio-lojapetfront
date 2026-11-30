@@ -5,6 +5,7 @@ import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
 import { RouterModule } from '@angular/router';
 import { Employee } from '@app/models/modelEmployee'
 import { EmployeesService } from '@app/services/employees.service';
@@ -12,7 +13,7 @@ import { ToastService } from '@app/services/toast.service';
 
 @Component({
   selector: 'app-employee-list',
-  imports: [MatTableModule, MatPaginatorModule, MatFormFieldModule, MatInputModule, RouterModule],
+  imports: [MatTableModule, MatPaginatorModule, MatFormFieldModule, MatInputModule, MatButtonModule, RouterModule],
   templateUrl: './employee-list.component.html',
   styleUrl: './employee-list.component.css'
 })

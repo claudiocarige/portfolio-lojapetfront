@@ -10,7 +10,7 @@
 
 .title-create {
     text-align: center;
-    color: blue;
+    color: var(--app-primary);
     font-size: 1.8em;
     font-weight: bold;
     margin-bottom: 1em;
@@ -47,7 +47,7 @@ label span::before {
 
 label input:checked+span::before {
     transform: translateX(30px);
-    background-color: blue;
+    background-color: var(--app-primary);
 }
 
 input[type="checkbox"] {
@@ -64,13 +64,13 @@ input[type="checkbox"] {
     display: flex;
     justify-content: space-around;
     text-align: center;
-    color: blue;
+    color: var(--app-primary);
 }
 
 .margin-lable {
     font-size: 1.3em;
     font-weight: 500;
-    color: blue;
+    color: var(--app-primary);
     margin: 0;
     padding-bottom: 1em;
 }
@@ -81,7 +81,7 @@ input[type="checkbox"] {
 
 .icon {
     font-size: 2em;
-    color: rgb(119, 119, 241);
+    color: var(--app-accent);
 }
 
 .button-event {
@@ -94,14 +94,14 @@ input[type="checkbox"] {
     box-shadow: 0px 0px 6px 1px rgba(0, 0, 0, 0.35);
     -webkit-box-shadow: 0px 0px 6px 1px rgba(0, 0, 0, 0.35);
     -moz-box-shadow: 0px 0px 6px 1px rgba(0, 0, 0, 0.35);
-    border: .5px solid blue;
+    border: .5px solid var(--app-primary);
     transition: all .3s;
 }
 
 
 .button-event button:hover {
-    background: rgb(152, 152, 244);
-    color: blue;
+    background: var(--app-surface-tint);
+    color: var(--app-primary);
 }
 
 .tec-footer {

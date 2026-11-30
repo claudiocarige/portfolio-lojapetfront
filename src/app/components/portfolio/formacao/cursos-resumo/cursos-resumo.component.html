@@ -1,0 +1,15 @@
+<section class="summary" aria-label="Resumo dos cursos concluídos">
+    <dl>
+        <div class="hours">
+            <dt>Carga horária total dos cursos</dt>
+            <dd>
+                <span class="value">{{ totalHorasFormatado() }}</span>
+                <span class="unit">horas</span>
+            </dd>
+        </div>
+        <div class="count">
+            <dt>Cursos concluídos</dt>
+            <dd class="value">{{ cursos().length }}</dd>
+        </div>
+    </dl>
+</section>

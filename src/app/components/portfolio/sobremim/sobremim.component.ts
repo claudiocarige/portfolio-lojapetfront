@@ -1,13 +1,11 @@
-import { Component } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-sobremim',
-  imports: [
-    RouterModule
-  ],
+  imports: [RouterLink],
   templateUrl: './sobremim.component.html',
-  styleUrl: './sobremim.component.css'
+  styleUrl: './sobremim.component.css',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class SobremimComponent {
-}
+export class SobremimComponent {}

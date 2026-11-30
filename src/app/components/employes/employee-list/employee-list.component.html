@@ -1,7 +1,7 @@
 <div class="container">
   <h2>Lista de Funcionários</h2>
   <div class="container-field">
-    <button routerLink="create" mat-stroked-button color="primary"> <span> Add Funcionário</span></button>
+    <button class="list-add-button" type="button" routerLink="create" mat-stroked-button color="primary">Add Funcionário</button>
     <mat-form-field>
       <mat-label>Filter</mat-label>
       <input matInput (keyup)="applyFilter($event)" placeholder="Ex. ium" #input>

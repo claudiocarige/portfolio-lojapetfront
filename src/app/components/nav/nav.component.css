@@ -20,9 +20,16 @@ a {
     color: white;
     padding-top: 1em;
     padding-left: .5em;
-    background: linear-gradient(63deg, rgba(2, 0, 36, 1) 0%, rgba(37, 97, 207, 1) 0%, rgba(0, 212, 255, 1) 100%);
+    background: var(--app-primary);
 }
 
+.sidenav .list-nav {
+    --mat-list-list-item-label-text-color: var(--app-accent-light);
+    --mat-list-list-item-hover-label-text-color: var(--app-accent-light);
+    --mat-list-list-item-focus-label-text-color: var(--app-accent-light);
+    --mat-list-list-item-leading-icon-color: var(--app-accent-light);
+    --mat-list-list-item-hover-leading-icon-color: var(--app-accent-light);
+}
 .sidenav h1 {
     margin: 0 0 .5em 1em;
 
@@ -56,23 +63,28 @@ a {
 }
 
 .sidenav a:hover {
-    background: rgb(39, 124, 141);
+    background: var(--app-primary-hover);
     font-size: 1.2em;
 }
 
 .button-menu {
+    --mat-icon-button-icon-color: var(--app-accent-light);
     position: relative;
     margin: 0 auto 0 1.5em;
     box-shadow: 0px 0px 11px 1px rgba(0, 0, 0, 0.87);
     -webkit-box-shadow: 0px 0px 11px 1px rgba(0, 0, 0, 0.87);
     -moz-box-shadow: 0px 0px 11px 1px rgba(0, 0, 0, 0.87);
-    background: linear-gradient(63deg, rgba(2, 0, 36, 1) 0%, rgba(37, 97, 207, 1) 0%, rgba(0, 212, 255, 1) 100%);
+    background: var(--app-primary);
     color: white;
     transition: all 1s;
 }
 
+.button-menu mat-icon {
+    color: var(--app-accent-light);
+}
+
 .button-menu:hover {
-    background: rgb(155, 186, 243);
+    background: var(--app-primary-hover);
 }
 
 @media (max-width: 414px) {
@@ -112,7 +124,7 @@ a {
     }
 
     .sidenav a:hover {
-        background: rgb(39, 124, 141);
+        background: var(--app-primary-hover);
         font-size: .9em;
     }
 

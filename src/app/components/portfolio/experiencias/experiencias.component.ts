@@ -1,29 +1,20 @@
-import { Component, inject } from '@angular/core';
-import { RouterModule } from '@angular/router';
-import { MatDialog, MatDialogConfig, MatDialogModule } from '@angular/material/dialog';
-import { MatTooltipModule } from '@angular/material/tooltip';
-import { DialogModalComponent } from '../dialog-modal/dialog-modal.component';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatSelectModule } from '@angular/material/select';
+import { modelDialogData } from '../../../data/modelDialogData';
 
 @Component({
   selector: 'app-experiencias',
-  imports: [
-    RouterModule,
-    MatDialogModule,
-    MatTooltipModule
-  ],
+  imports: [RouterLink, MatFormFieldModule, MatSelectModule],
   templateUrl: './experiencias.component.html',
-  styleUrl: './experiencias.component.css'
+  styleUrl: './experiencias.component.css',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ExperienciasComponent {
-
-  public readonly dialog = inject(MatDialog);
-   
-  openDialog(name: string, resp: string) {
-    let configResponsiva: MatDialogConfig = {
-      panelClass: "dialog-responsivo"
-    }
-    const dialogRef = this.dialog.open(DialogModalComponent, configResponsiva);
-    dialogRef.componentInstance.capturaId = name;
-    dialogRef.componentInstance.resp = resp;
-  }
+  readonly experiences = modelDialogData;
+  readonly selectedId = signal(this.experiences[0]?.id ?? '');
+  readonly selectedExperience = computed(() =>
+    this.experiences.find(experience => experience.id === this.selectedId())
+  );
 }

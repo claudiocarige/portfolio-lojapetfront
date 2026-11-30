@@ -17,18 +17,8 @@ h2 {
   font-size: 1.7rem;
   font-weight: 900;
   text-transform: uppercase;
-  color: rgb(0, 142, 207);
+  color: var(--app-primary);
   text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.45);
-}
-
-.container button {
-  padding: 0 1em;
-  margin: 1em 0;
-  width: 15%;
-  height: 3em;
-  box-shadow: 0px 0px 5px 1px rgba(0, 0, 0, 0.32);
-  -webkit-box-shadow: 0px 0px 5px 1px rgba(0, 0, 0, 0.32);
-  -moz-box-shadow: 0px 0px 5px 1px rgba(0, 0, 0, 0.32);
 }
 
 .container-field {
@@ -41,8 +31,8 @@ h2 {
 
 .container-field .link {
   cursor: pointer;
-  border: 1px solid blue;
-  background: rgb(0, 142, 207);
+  border: 1px solid var(--app-primary);
+  background: var(--app-primary);
   padding: .3em 1em;
   margin-left: 1em;
   text-align: center;
@@ -57,7 +47,7 @@ h2 {
 }
 
 .container-field .link:hover {
-  background: rgb(188, 188, 239);
+  background: var(--app-surface-tint);
 }
 
 .container-field p {
@@ -90,11 +80,6 @@ h3 {
   font-size: 1em;
   margin: 0;
   padding: 0;
-}
-
-button {
-  border: none;
-  color: none;
 }
 
 .check {

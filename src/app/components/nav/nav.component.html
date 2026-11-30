@@ -21,10 +21,6 @@
                 <i class="material-icons">support</i>
                 Serviços
             </a>
-            <a mat-list-item routerLink="/portfolio">
-                <i class="material-icons">stars</i>
-                Portfólio
-            </a>
             <a mat-list-item routerLink="contact">
                 <i class="material-icons">contact_page</i>
                 Contato
@@ -44,7 +40,9 @@
         </mat-nav-list>
     </mat-drawer>
     <div class="sidenav-content">
-        <app-header></app-header>
+        @if (!isHome()) {
+            <app-header></app-header>
+        }
         <button class="button-menu" mat-icon-button (click)="drawer.toggle()">
             <mat-icon>menu</mat-icon>
         </button>

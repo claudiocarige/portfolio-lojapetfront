@@ -5,14 +5,14 @@
     text-align: center;
     justify-content: center;
     align-items: center;
-    background-color: rgb(192, 192, 253);
+    background-color: var(--app-background);
     
 }
 
 .title-senha-login{
     width: 55%;
     height: 100%;
-    background: linear-gradient(159deg, rgba(52, 84, 242, 1) 0%, rgba(62, 145, 203, 1) 49%, rgba(42, 187, 255, 1) 90%);
+    background: var(--app-primary);
     position: relative; 
 }
 
@@ -34,7 +34,7 @@ h1 {
     font-weight: 700;
     font-size: 1.5rem;
     text-transform: uppercase;
-    color: aqua;
+    color: var(--app-accent-light);
     letter-spacing: .2rem;
     text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.45);
 }
@@ -120,4 +120,12 @@ span {
     .form {
         width: 50%;
     }
+}
+.title-senha-login {
+    color: #fff;
+}
+.title-senha-login p,
+.title-senha-login span,
+.title-senha-login h2 {
+    color: #fff;
 }

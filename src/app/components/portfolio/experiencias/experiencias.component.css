@@ -1,157 +1,134 @@
-.container-body {
-    min-width: 200px;
-    height: 50%;
-    display: flex;
-    margin-bottom: 5rem;
+:host {
+    display: block;
+    color: var(--app-text);
 }
-
-.container {
-    width: 20%;
-    margin: 1rem auto 1rem;
-    padding:  0;
-    text-align: center;
+.experiences {
+    width: min(1040px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 24px 0 64px;
 }
-
-a {
-    margin-left: 85%;
-    margin-top: 0;
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-bottom: 20px;
+    color: var(--app-accent);
+    font-weight: 600;
     text-decoration: none;
-    text-align: center;
-    padding: .5em 1em;
-    color: white;
-    font-size: 1.1em;
-    right: 7em;
-    top: 12em;
-    border-radius: .5em;
-    font-weight: 500;
-    background: rgb(154, 153, 153);
-    box-shadow: 0px 0px 5px 2px rgba(0, 0, 0, 0.55);
-    -webkit-box-shadow: 0px 0px 5px 2px rgba(0, 0, 0, 0.55);
-    -moz-box-shadow: 0px 0px 5px 2px rgba(0, 0, 0, 0.55);
 }
-
-a:hover {
-    background: white;
-    color: var(--app-primary);
+.back-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
-
-.title-cursos {
-    text-align: center;
-    color: var(--app-primary);
-    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.45);
-    font-size: 2em;
-    font-weight: bold;
-    margin-bottom: 1em;
+.back-link:focus-visible {
+    outline: 3px solid var(--app-accent);
+    outline-offset: 4px;
+    border-radius: 4px;
 }
-
-.title {
-    width: 100%;
-    text-align: center;
+.page-header {
+    margin-bottom: 28px;
 }
-
-h3 {
-    width: 100%;
-
-    padding-left: 1.2em;
-    font-size: 2em;
-    color: var(--app-primary);
-    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.45);
-}
-
-img {
-    width: 20%;
-    margin: auto;
-    padding: .3em;
-}
-
-button {
-    width: 100%;
-    padding: 0;
-    height: 100%;
+h1 {
     margin: 0;
-    text-align: center;
-    font-size: 3em;
-    background: var(--app-surface-tint);
-    border-radius: 1em;
-    box-shadow: 0px 0px 5px 3px rgba(0, 0, 0, 0.55);
-    -webkit-box-shadow: 0px 0px 5px 3px rgba(0, 0, 0, 0.55);
-    -moz-box-shadow: 0px 0px 5px 3px rgba(0, 0, 0, 0.55);
-    transition: all .3s;
-}
-
-button:hover {
-    background: var(--app-surface-tint);
     color: var(--app-primary);
-    font-weight: bold;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -.035em;
 }
-
-button:last-child {
-    margin-left: 1em;
+.experience-select {
+    width: 100%;
+    margin-bottom: 24px;
 }
-
-@media (max-width: 793px) {
-    .container-body {
-        display: block;
-    }
-
-    .container {
-        width: 70%;
-    }
-
-    .container-title {
-        width: 100%;
-    }
-
-    bottom {
-        border-radius: .6em;
-    }
-
-    a {
-        margin-left: 45%;
-    }
-
-    .title-cursos {
-        font-size: 1.5em;
-    }
+.details {
+    overflow: hidden;
+    border: 1px solid #d8e3ea;
+    border-radius: 16px;
+    background: #fff;
 }
-/*
+.experience-header {
+    padding: 32px;
+    background: var(--app-primary);
+    color: #fff;
+}
+.company {
+    margin: 0 0 12px;
+    color: var(--app-accent-light);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+h2 {
+    margin: 0;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 700;
+    line-height: 1.3;
+}
+.metadata {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+    margin-top: 20px;
+    color: #e0eaf1;
+    font-size: .9rem;
+}
+.metadata p {
+    margin: 0;
+}
+.metadata p + p {
+    padding: 4px 12px;
+    border: 1px solid #526b80;
+    border-radius: 6px;
+}
+.experience-content {
+    padding: 32px;
+}
+h3 {
+    margin: 0 0 24px;
+    color: var(--app-primary);
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+.activities {
+    display: grid;
+    gap: 16px;
+    margin: 0;
+    padding-left: 20px;
+    color: var(--app-text-muted);
+    line-height: 1.8;
+}
+.activities li {
+    padding-left: 8px;
+    overflow-wrap: anywhere;
+}
+.activities li::marker {
+    color: var(--app-accent);
+}
+.description {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid #e1e8ee;
+    color: var(--app-text-muted);
+    line-height: 1.8;
+}
+.empty-state {
+    padding: 32px;
+    color: var(--app-text-muted);
+}
+.empty-state h2 {
+    color: var(--app-primary);
+}
 @media (max-width: 600px) {
-    .container {
-        width: 70%;
+    .experiences {
+        width: calc(100% - 32px);
+        padding-top: 16px;
     }
-
-    bottom {
-        border-radius: .3em;
+    .experience-header, .experience-content, .empty-state {
+        padding: 24px;
     }
-
-    a {
-        margin-left: 45%;
-    }
-
-    .title-cursos {
-        font-size: 1.3em;
-    }
-}
-*/
-@media (max-width:360px) {
-    bottom {
-        border-radius: none;
-    }
-
-    a {
-        position: absolute;
-        top: 12rem;
-        left: 35%;
-        right: 35%;
-        margin: auto;
-        min-width: 3rem;
-    }
-
-    .container-body {
-        padding-top: 2rem;
-    }
-
-    .title-cursos {
-        font-size: 1.2em;
+    .activities {
+        gap: 20px;
+        padding-left: 16px;
     }
 }

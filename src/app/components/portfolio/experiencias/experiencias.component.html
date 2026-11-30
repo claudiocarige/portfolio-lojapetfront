@@ -1,32 +1,54 @@
-<h2 class="title-cursos">Experiências recentes de Cláudio Carigé</h2>
-<a routerLink="/home"> voltar </a>
-<div class="container-body">
-    <div class="container">
-        <h3>BANCO BRADESCO SA</h3>
-        <button matTooltip="CLICK PARA VISUALIZAR" (click)="openDialog('1','1')">
-            <img src="../../../../assets/img/logojava.png" alt="Imagem da logo marca da Linguagem de programação Java">
-                        <img src="../../../../assets/img/logospring.png" alt="Imagem da logo marca do framework Spring">
-            <img src="../../../../assets/img/angular.png" alt="Imagem da logo marca do framework Angular">
-        </button>
-    </div>
-    <div class="container">
-        <div class="title">
-            <h3>BANCO SANTANDER</h3>
-        </div>
-        <button matTooltip="CLICK PARA VISUALIZAR" (click)="openDialog('2', '1')">
-            <img src="../../../../assets/img/logojava.png" alt="Imagem da logo marca da Linguagem de programação Java">
-            <img src="../../../../assets/img/logospring.png" alt="Imagem da logo marca do framework Spring">
+<div class="experiences">
+    <a class="back-link" routerLink="/home">← Voltar à Home</a>
 
-            
-        </button>
-    </div>
-    <div class="container">
-        <div class="title">
-            <h3>COPY IMAGEM</h3>
-        </div>
-        <button matTooltip="CLICK PARA VISUALIZAR" (click)="openDialog('3','1')">
-            <img src="../../../../assets/img/logojava.png" alt="Imagem da logo marca da Linguagem de programação Java">
-            <img src="../../../../assets/img/logospring.png" alt="Imagem da logo marca do framework Spring">
-        </button>
-    </div>
+    <header class="page-header">
+        <h1>Experiências profissionais</h1>
+    </header>
+
+    <mat-form-field class="experience-select" appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Selecione uma experiência</mat-label>
+        <mat-select
+            [value]="selectedId()"
+            [disabled]="experiences.length === 0"
+            (selectionChange)="selectedId.set($event.value)"
+            aria-controls="experience-details">
+            @for (experience of experiences; track experience.id) {
+                <mat-option [value]="experience.id">
+                    {{ experience.cargo }} — {{ experience.title }}
+                </mat-option>
+            }
+        </mat-select>
+    </mat-form-field>
+
+    <section id="experience-details" class="details" aria-labelledby="experience-title">
+        @if (selectedExperience(); as experience) {
+            <header class="experience-header">
+                <p class="company">{{ experience.title }}</p>
+                <h2 id="experience-title">{{ experience.cargo }}</h2>
+                <div class="metadata">
+                    <p>{{ experience.dataInicio }} — {{ experience.dataFim }}</p>
+                    @if (experience.status) {
+                        <p>{{ experience.status }}</p>
+                    }
+                </div>
+            </header>
+
+            <div class="experience-content">
+                <h3>Atuação e contribuições</h3>
+                <ul class="activities">
+                    @for (activity of experience.atividades; track $index) {
+                        <li>{{ activity }}</li>
+                    }
+                </ul>
+                @if (experience.descricao) {
+                    <div class="description" [innerHTML]="experience.descricao"></div>
+                }
+            </div>
+        } @else {
+            <div class="empty-state">
+                <h2 id="experience-title">Nenhuma experiência selecionada</h2>
+                <p>As informações aparecerão aqui quando houver uma experiência disponível para seleção.</p>
+            </div>
+        }
+    </section>
 </div>
